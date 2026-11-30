@@ -55,7 +55,7 @@ Item {
     Rectangle { anchors.fill: parent; color: "#000000"; z: -1000 }
     
     MediaPlayer { 
-        id: player; source: "bg.mp4"; videoOutput: bgVideo; loops: MediaPlayer.Infinite
+        id: player; source: config.background || "bg.mp4"; autoPlay: true; videoOutput: bgVideo; loops: MediaPlayer.Infinite
         Component.onCompleted: player.play()
     }
     

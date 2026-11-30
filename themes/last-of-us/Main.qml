@@ -64,7 +64,7 @@ Item {
 
     // Environment
     Rectangle { anchors.fill: parent; color: "#0a0a09"; z: -2000 }
-    MediaPlayer { id: player; source: "bg.mp4"; videoOutput: bgVideo; loops: MediaPlayer.Infinite; Component.onCompleted: player.play() }
+    MediaPlayer { id: player; source: config.background || "bg.mp4"; autoPlay: true; videoOutput: bgVideo; loops: MediaPlayer.Infinite; Component.onCompleted: player.play() }
     VideoOutput { id: bgVideo; anchors.fill: parent; fillMode: VideoOutput.PreserveAspectCrop; z: -1000 }
 
     Rectangle {

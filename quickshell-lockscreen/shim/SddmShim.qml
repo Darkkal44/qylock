@@ -12,7 +12,7 @@ Item {
 
     function loadConfig(path) {
         if (!path) {
-            config = { background: "bg.png" };
+            config = {};
             configReady = true;
             return;
         }
@@ -32,10 +32,6 @@ Item {
                         }
                     }
                 }
-                // Default background fallback
-                if (!newConfig.background) {
-                    newConfig.background = "bg.png";
-                }
                 config = newConfig;
                 configReady = true;
             }
@@ -45,7 +41,7 @@ Item {
             xhr.send();
         } catch (e) {
             console.warn("SddmShim: failed to load theme.conf:", e);
-            config = { background: "bg.png" };
+            config = {};
             configReady = true;
         }
     }

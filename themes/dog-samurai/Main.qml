@@ -118,7 +118,7 @@ Item {
     }
     MediaPlayer {
         id: player
-        source: "bg.mp4"
+        source: config.background || "bg.mp4"; autoPlay: true
         videoOutput: bgVideo
         loops: MediaPlayer.Infinite
         Component.onCompleted: player.play() 
