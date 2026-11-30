@@ -104,7 +104,7 @@ Rectangle {
     // Interface
     Item {
         id: mainUI; anchors.fill: parent; opacity: root.uiOpacity
-        Component.onCompleted: NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
+        NumberAnimation { running: true; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
 
         Image {
             source: "logo.png"; width: 200 * s; fillMode: Image.PreserveAspectFit; anchors.left: parent.left; anchors.leftMargin: 44 * s; anchors.top: parent.top; anchors.topMargin: 32 * s; opacity: 0.92
@@ -167,7 +167,7 @@ Rectangle {
                 Row {
                     anchors.left: parent.left; anchors.leftMargin: 12 * s; anchors.verticalCenter: parent.verticalCenter; spacing: 8 * s
                     Rectangle { width: 6 * s; height: 6 * s; radius: 3 * s; color: root.wCyan; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Select Session"; width: Math.min(implicitWidth, 250 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 12 * s; color: root.wSilver }
+                    Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Select Session") : "Select Session"; width: Math.min(implicitWidth, 250 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 12 * s; color: root.wSilver }
                 }
                 MouseArea { id: sesMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.sessionPopupOpen = !root.sessionPopupOpen }
             }
@@ -275,6 +275,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (passIn.text.length === 0) return
         var uname = ""
         if (typeof userModel !== "undefined") { uname = userModel.data(userModel.index(root.userIndex, 0), Qt.UserRole + 1) || userModel.lastUser || "User" }
         if (typeof sddm !== "undefined") sddm.login(uname, passIn.text, root.sessionIndex)

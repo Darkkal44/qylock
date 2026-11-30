@@ -336,6 +336,15 @@ Rectangle {
     }
 
     // Keyboard capture
+    Keys.onPressed: (event) => {
+        var code = event.text.length > 0 ? event.text.charCodeAt(0) : 0
+        if (!pwd.activeFocus && code >= 32 && code !== 127) {
+            pwd.forceActiveFocus()
+            pwd.insert(pwd.cursorPosition, event.text)
+            err.text = ""
+            event.accepted = true
+        }
+    }
     Keys.onUpPressed: root.decrementMenu()
     Keys.onDownPressed: root.incrementMenu()
     Keys.onReturnPressed: root.activateMenu()
@@ -431,7 +440,8 @@ Rectangle {
     }
 
     // Login procedure
-    function doLogin() { 
+    function doLogin() {
+        if (pwd.text.length === 0) { pwd.forceActiveFocus(); return }
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : ""); 
         if (typeof sddm !== "undefined") sddm.login(u, pwd.text, root.sessionIndex) 
     }

@@ -300,6 +300,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (passInput.text.length === 0) return
         var n = ""
         if (userHelper.currentItem && userHelper.currentItem.uName !== "") { n = userHelper.currentItem.uLogin }
         else if (typeof userModel !== "undefined") { n = userModel.lastUser }

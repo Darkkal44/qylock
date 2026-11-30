@@ -226,7 +226,7 @@ Rectangle {
                         Rectangle { anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right; height: 1.5*s; color: root.tapeBorder; opacity: 0.35 }
                         TextInput {
                             id: passInput; anchors.fill: parent; anchors.leftMargin: 4*s; anchors.rightMargin: 4*s; echoMode: TextInput.Password; passwordCharacter: "■"; color: root.mainText; font.family: mainFont.name; font.pixelSize: 13*s; font.letterSpacing: 8*s; horizontalAlignment: TextInput.AlignLeft; verticalAlignment: TextInput.AlignVCenter; focus: true; clip: true; cursorVisible: false; cursorDelegate: Item { width:0; height:0 }
-                            property bool wasClicked: false; Keys.onReturnPressed: startLoginSequence()
+                            property bool wasClicked: false; Keys.onReturnPressed: startLoginSequence(); Keys.onEnterPressed: startLoginSequence()
                             Text { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; text: "WAITING FOR KEY"; font.family: mainFont.name; font.pixelSize: 9*s; font.letterSpacing: 4*s; color: root.dimText; opacity: passInput.text.length===0 ? 0.45 : 0; Behavior on opacity { NumberAnimation { duration: 350; easing.type: Easing.InOutSine } } }
                             Rectangle {
                                 id: needleCursor2; width: 1.5*s; height: 14*s; color: root.accentColor; anchors.verticalCenter: parent.verticalCenter; x: Math.min(passInput.cursorRectangle.x, passInput.width - width); visible: passInput.focus && (passInput.text.length>0 || passInput.wasClicked)

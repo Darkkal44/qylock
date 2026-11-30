@@ -197,6 +197,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (passwordField.text.length === 0) return
         var uname = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(uname, passwordField.text, root.sessionIndex)
     }

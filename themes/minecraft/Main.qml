@@ -21,7 +21,7 @@ Rectangle {
 
     // State
     property int sessionIndex: (typeof sessionModel !== "undefined" && sessionModel.lastIndex >= 0) ? sessionModel.lastIndex : 0
-    property int userIndex: 0
+    property int userIndex: (typeof userModel !== "undefined" && userModel.lastIndex >= 0) ? userModel.lastIndex : 0
     property bool sessionPopupOpen: false
     property real uiOpacity: 0
     
@@ -162,6 +162,7 @@ Rectangle {
                     onTextEdited: errText.text = ""
                     KeyNavigation.tab: loginBtn; KeyNavigation.backtab: rebootBtn
                     Keys.onReturnPressed: doLogin()
+                    Keys.onEnterPressed: doLogin()
                     
                     Text {
                         anchors.fill: parent; verticalAlignment: Text.AlignVCenter; anchors.leftMargin: 2 * s
@@ -295,8 +296,10 @@ Rectangle {
     // Boot
     NumberAnimation { id: fadeIn; target: root; property: "uiOpacity"; to: 1; duration: 1000; easing.type: Easing.OutCubic }
     Component.onCompleted: { fadeIn.start() }
+    Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
 
-    function doLogin() { 
+    function doLogin() {
+        if (passInput.text.length === 0) return
         var lName = (userHelper.currentItem && userHelper.currentItem.uLogin !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(lName, passInput.text, root.sessionIndex) 
     }

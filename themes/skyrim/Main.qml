@@ -69,6 +69,8 @@ Item {
     // ---- Actions ----------------------------------------------------------
 
     function login() {
+        if (passInput.text.length === 0)
+            return;
         var n = (currentUser && currentUser.login !== "") ? currentUser.login : (users ? users.lastUser : "");
         if (sddmApi)
             sddmApi.login(n, passInput.text, sessionIndex);

@@ -78,11 +78,9 @@ read -rp "" QT_CHOICE
 
 if [ "$QT_CHOICE" == "2" ]; then
     info "Preparing Qt5 legacy environment..."
-    if [ ! -d "$SCRIPT_DIR/themes-qt5" ]; then
-        substep "Generating legacy themes (one-time process)..."
-        chmod +x "$SCRIPT_DIR/qt5.sh"
-        "$SCRIPT_DIR/qt5.sh" > /dev/null
-    fi
+    substep "Generating legacy themes..."
+    chmod +x "$SCRIPT_DIR/qt5.sh"
+    "$SCRIPT_DIR/qt5.sh" > /dev/null
     THEMES_DIR="$SCRIPT_DIR/themes-qt5"
     success "Switched to Qt5 themes"
 else
@@ -114,7 +112,7 @@ if ! command -v fzf &> /dev/null; then
         exit 1
     fi
 else
-    SELECTED_THEME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select")
+    SELECTED_THEME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select" || true)
 fi
 
 # Terraria Sub

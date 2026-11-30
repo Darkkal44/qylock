@@ -81,7 +81,7 @@ Rectangle {
         anchors.fill: parent; color: root.nierBg
 
         Image {
-            anchors.fill: parent; source: config.background; fillMode: Image.PreserveAspectCrop
+            anchors.fill: parent; source: config.background || "bg.png"; fillMode: Image.PreserveAspectCrop
             asynchronous: true; opacity: 0.92
         }
 
@@ -375,7 +375,8 @@ Rectangle {
         anchors.right:  parent.right
         opacity: root.uiOpacity
 
-        Component.onCompleted: SequentialAnimation {
+        SequentialAnimation {
+            running: true
             PauseAnimation  { duration: 400 }
             ParallelAnimation {
                 NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutExpo }
@@ -1081,6 +1082,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (pwInput.text.length === 0) return
         var uname = ""
         if (typeof userModel !== "undefined") {
             uname = userList.model.data(

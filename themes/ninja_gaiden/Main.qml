@@ -66,7 +66,7 @@ Rectangle {
     // Background
     Image {
         anchors.fill: parent
-        source: config.background
+        source: config.background || "bg.png"
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         smooth: true
@@ -332,6 +332,7 @@ Rectangle {
             Keys.onUpPressed:    { currentIndex = Math.max(0, currentIndex - 1); pwInput.focus = false }
             Keys.onDownPressed:  { currentIndex = Math.min(model.length - 1, currentIndex + 1); pwInput.focus = false }
             Keys.onReturnPressed: { handleSelection(currentIndex) }
+            Keys.onEnterPressed: { handleSelection(currentIndex) }
 
             delegate: Item {
                 id: dlg
@@ -471,6 +472,7 @@ Rectangle {
                             }
                         }
                         Keys.onReturnPressed: { doLogin() }
+                        Keys.onEnterPressed: { doLogin() }
                         Keys.onEscapePressed:  { menuList.focus = true }
                         onTextChanged: {
                             if (text.length > 0) slashAnim.restart()
@@ -499,7 +501,7 @@ Rectangle {
                 visible: !root.isQuickshell
                 Text {
                     visible: menuList.currentIndex !== 2
-                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Default"
+                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Default") : "Default"
                     font.family: root.fn; font.pixelSize: 12 * s
                     color: root.cFgDim
                     anchors.left: parent.left; anchors.leftMargin: 14 * s
@@ -509,7 +511,7 @@ Rectangle {
                     visible: menuList.currentIndex === 2
                     anchors.fill: parent
                     Text {
-                        text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Default"
+                        text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Default") : "Default"
                         font.family: root.fn; font.pixelSize: 12 * s; color: root.cFg
                         anchors.left: parent.left; anchors.leftMargin: 14 * s
                         anchors.verticalCenter: parent.verticalCenter

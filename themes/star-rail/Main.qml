@@ -44,7 +44,7 @@ Rectangle {
 
     FolderListModel {
         id: fontFolder
-        folder: Qt.resolvedUrl("font")
+        folder: Qt.resolvedUrl("font"); showDirs: false
         nameFilters: ["*.ttf", "*.otf"]
     }
     FontLoader {
@@ -121,7 +121,7 @@ Rectangle {
     // Interface
     Item {
         id: mainUI; anchors.fill: parent; opacity: root.uiOpacity
-        Component.onCompleted: NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1600; easing.type: Easing.OutCubic }
+        NumberAnimation { running: true; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1600; easing.type: Easing.OutCubic }
 
         Item {
             id: userProfile
@@ -249,7 +249,7 @@ Rectangle {
                             width: 22 * s; height: 22 * s; radius: 11 * s; color: "transparent"; border.color: root.srGold; border.width: 1.5 * s; anchors.verticalCenter: parent.verticalCenter
                             Canvas { anchors.fill: parent; onPaint: { var ctx = getContext("2d"); ctx.clearRect(0,0,width,height); ctx.strokeStyle = root.srGold; ctx.lineWidth = 1.5 * s; ctx.beginPath(); ctx.moveTo(width*0.3, height*0.5); ctx.lineTo(width*0.45, height*0.65); ctx.lineTo(width*0.7, height*0.35); ctx.stroke(); } }
                         }
-                        Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Select Session"; width: Math.min(implicitWidth, 240 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 17 * s; color: "white"; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Select Session") : "Select Session"; width: Math.min(implicitWidth, 240 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 17 * s; color: "white"; anchors.verticalCenter: parent.verticalCenter }
                     }
                     MouseArea { id: sesMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.sessionPopupOpen = true }
                 }

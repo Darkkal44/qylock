@@ -641,6 +641,7 @@ Rectangle {
                     font.family: mainFont.name; font.pixelSize: 18 * s; font.weight: Font.Bold
                     echoMode: TextInput.Password
                     focus: true; Keys.onReturnPressed: if (text.length > 0) doAction()
+                    Keys.onEnterPressed: if (text.length > 0) doAction()
 
                     // Placeholder
                     Text {
@@ -1765,6 +1766,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (passField.text.length === 0) return
         errorMsg.text = ""
         root.loginPending = true
         var uname = (userHelper.currentItem && userHelper.currentItem.uLogin)

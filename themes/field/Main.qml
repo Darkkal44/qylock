@@ -202,6 +202,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (pwd.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin)
                 ? userHelper.currentItem.uLogin
                 : (typeof userModel !== "undefined" ? userModel.lastUser : "")

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
+
 # Port themes from Qt6 to Qt5 (Master Version)
 echo "🔧 Creating legacy themes in 'themes-qt5'..."
 

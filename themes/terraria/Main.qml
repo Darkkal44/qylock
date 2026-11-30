@@ -353,6 +353,7 @@ Rectangle {
 
     // Login
     function doLogin() {
+        if (passwordInput.text.length === 0) return
         var u = ""; if (typeof userModel !== "undefined") { u = userModel.data(userModel.index(userList.currentIndex, 0), Qt.UserRole + 1) || userModel.lastUser }
         if (typeof sddm !== "undefined") sddm.login(u, passwordInput.text, root.sessionIndex)
     }

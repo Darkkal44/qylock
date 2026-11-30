@@ -302,6 +302,7 @@ Item {
     // Action
     function doLogin() {
         if (!root.interactionMode) return
+        if (passInput.text.length === 0) return
         var n = (userHelper.currentItem && userHelper.currentItem.uName !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(n, passInput.text, root.sessionIndex)
     }

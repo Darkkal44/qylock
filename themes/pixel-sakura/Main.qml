@@ -20,6 +20,7 @@ Rectangle {
     readonly property color sunRed: "#e26b67"
 
     function doLogin() {
+        if (pwdInput.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "");
         if (typeof sddm !== "undefined")
             sddm.login(u, pwdInput.text, root.sessionIndex);

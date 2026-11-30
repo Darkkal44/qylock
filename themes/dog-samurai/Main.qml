@@ -74,6 +74,7 @@ Item {
 
     // Login
     function login() {
+        if (passInput.text.length === 0) return
         var n = (userHelper.currentItem && userHelper.currentItem.uName !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(n, passInput.text, root.sessionIndex)
     }

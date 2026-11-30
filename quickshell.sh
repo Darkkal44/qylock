@@ -99,7 +99,7 @@ if ! command -v fzf &> /dev/null; then
         THEME_NAME="nier-automata"
     fi
 else
-    THEME_NAME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select lockscreen theme")
+    THEME_NAME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select lockscreen theme" || true)
     if [ -z "$THEME_NAME" ]; then
         error "No theme selected. Defaulting to 'nier-automata'."
         THEME_NAME="nier-automata"
@@ -227,7 +227,6 @@ mkdir -p "$HOME/.config/qylock"
 echo "$THEME_NAME" > "$HOME/.config/qylock/theme"
 substep "Configuration saved to ~/.config/qylock/theme"
 
-sed -i "s|export QS_THEME=.*$|export QS_THEME=\"\${1:-$THEME_NAME}\"|" "$TARGET_DIR/lock.sh"
 success "Theme '$THEME_NAME' set as lockscreen default!"
 
 # Shortcuts Info

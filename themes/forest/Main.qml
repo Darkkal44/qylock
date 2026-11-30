@@ -42,7 +42,8 @@ Item {
     function capitalize(str) { if (!str) return ""; return str.charAt(0).toUpperCase() + str.slice(1); }
     
     // Login
-    function login() { 
+    function login() {
+        if (passInput.text.length === 0) return
         var lName = (userHelper.currentItem && userHelper.currentItem.uLogin !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(lName, passInput.text, root.sessionIndex) 
     }
@@ -215,7 +216,7 @@ Item {
                 ListView {
                     width: parent.width; height: 120 * s; model: typeof userModel !== "undefined" ? userModel : null; clip: true; spacing: 5 * s
                     delegate: Item {
-                        width: parent.width; height: 35 * s
+                        width: ListView.view ? ListView.view.width : 0; height: 35 * s
                         Rectangle { anchors.fill: parent; radius: 10 * s; color: "#1affffff"; visible: innerUserMouse.containsMouse || index === root.userIndex; opacity: (innerUserMouse.containsMouse || index === root.userIndex) ? 1.0 : 0.0 }
                         Row { anchors.centerIn: parent; spacing: 10 * s
                             Rectangle { width: 4 * s; height: 4 * s; radius: 2 * s; color: root.accentColor; anchors.verticalCenter: parent.verticalCenter; visible: index === root.userIndex }
@@ -333,7 +334,7 @@ Item {
                 ListView {
                     width: parent.width; height: 120 * s; model: typeof sessionModel !== "undefined" ? sessionModel : null; clip: true; spacing: 5 * s
                     delegate: Item {
-                        width: parent.width; height: 35 * s
+                        width: ListView.view ? ListView.view.width : 0; height: 35 * s
                         Rectangle { anchors.fill: parent; radius: 10 * s; color: "#1affffff"; visible: innerSessMouse.containsMouse || index === root.sessionIndex; opacity: (innerSessMouse.containsMouse || index === root.sessionIndex) ? 1.0 : 0.0 }
                         Text { anchors.centerIn: parent; width: parent.width - 16 * s; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: (model.name || "UNNAMED").toUpperCase(); font.family: mainFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s; color: index === root.sessionIndex ? root.accentColor : "white" }
                         MouseArea { id: innerSessMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { root.sessionIndex = index; root.sessionPopupOpen = false } }

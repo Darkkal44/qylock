@@ -102,7 +102,7 @@ Rectangle {
         Item {
             id: passwordRow; anchors.horizontalCenter: parent.horizontalCenter; width: inputBox.width; height: 28 * s
             Rectangle {
-                id: inputBox; anchors.centerIn: parent; width: 240 * s; readonly property int maxDots: Math.floor((width - 12 * s + 4 * s) / (11 * s)); height: 28 * s; radius: 2 * s; color: "#f8fdff"; border.color: inputFocus.activeFocus ? "#3c7fb1" : "#40708898"; border.width: 1 * s
+                id: inputBox; anchors.centerIn: parent; width: 240 * s; readonly property int maxDots: Math.max(0, Math.floor((width - 12 * s + 4 * s) / (11 * s)) || 0); height: 28 * s; radius: 2 * s; color: "#f8fdff"; border.color: inputFocus.activeFocus ? "#3c7fb1" : "#40708898"; border.width: 1 * s
                 Rectangle { anchors.fill: parent; anchors.margins: 1 * s; radius: 1 * s; color: "transparent"; border.color: "#15000000"; border.width: 1 * s }
                 Text { anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 6 * s; text: "Password"; font.family: root.customFontName; font.pixelSize: 13 * s; color: "#80404050"; opacity: inputFocus.text.length === 0 ? 1 : 0; Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.InOutSine } } }
                 Row {
@@ -157,7 +157,7 @@ Rectangle {
                 id: sessionPill; width: sessionPillText.implicitWidth + 24; height: 24 * s; anchors.verticalCenter: parent.verticalCenter
                 Rectangle { anchors.fill: parent; radius: 3 * s; color: "transparent"; border.color: sessionPillMouse.containsMouse ? "#80b0ccee" : "#40607888"; border.width: 1 * s }
                 Rectangle { anchors.fill: parent; anchors.margins: 1 * s; radius: 2 * s; gradient: Gradient { GradientStop { position: 0.0; color: sessionPillMouse.containsMouse ? "#88c8e0ff" : "#60a0c4e8" } GradientStop { position: 0.5; color: sessionPillMouse.containsMouse ? "#666090b4" : "#404870a0" } GradientStop { position: 1.0; color: sessionPillMouse.containsMouse ? "#886090b8" : "#505888b0" } } }
-                Text { id: sessionPillText; anchors.centerIn: parent; text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Session"; font.family: root.customFontName; font.pixelSize: 12 * s; color: "white" }
+                Text { id: sessionPillText; anchors.centerIn: parent; text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Session") : "Session"; font.family: root.customFontName; font.pixelSize: 12 * s; color: "white" }
                 MouseArea { id: sessionPillMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (typeof sessionModel !== "undefined" && sessionModel.rowCount() > 0) root.sessionIndex = (root.sessionIndex + 1) % sessionModel.rowCount() } }
             }
         }
@@ -179,6 +179,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (inputFocus.text.length === 0) return
         var uname = (userList.currentItem && userList.currentItem.uLogin) ? userList.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(uname, inputFocus.text, root.sessionIndex)
     }

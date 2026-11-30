@@ -160,7 +160,7 @@ Rectangle {
         id: mainUI
         anchors.fill: parent
         opacity: root.uiOpacity
-        Component.onCompleted: NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutCubic }
+        NumberAnimation { running: true; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutCubic }
 
         // Username
         Row {
@@ -359,8 +359,8 @@ Rectangle {
                             }
                             MouseArea { anchors.fill: parent; onClicked: { passIn.forceActiveFocus(); passIn.wasClicked = true } }
                             Keys.enabled: loginFormVisible
-                            Keys.onReturnPressed: { if (loginFormVisible && typeof sddm !== "undefined") sddm.login(activeUserLogin, passIn.text, root.sessionIndex) }
-                            Keys.onEnterPressed: { if (loginFormVisible && typeof sddm !== "undefined") sddm.login(activeUserLogin, passIn.text, root.sessionIndex) }
+                            Keys.onReturnPressed: { if (loginFormVisible && passIn.text.length > 0 && typeof sddm !== "undefined") sddm.login(activeUserLogin, passIn.text, root.sessionIndex) }
+                            Keys.onEnterPressed: { if (loginFormVisible && passIn.text.length > 0 && typeof sddm !== "undefined") sddm.login(activeUserLogin, passIn.text, root.sessionIndex) }
                         }
                     }
 
@@ -400,7 +400,7 @@ Rectangle {
 
                         Text {
                             text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0)
-                                  ? sessionHelper.currentItem.sName : "Select Realm"
+                                  ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Select Realm") : "Select Realm"
                                   width: Math.min(implicitWidth, parent.width - 100 * s); elide: Text.ElideRight
                             anchors.centerIn: parent
                             font.family: mainFont.name
@@ -574,7 +574,7 @@ Rectangle {
                 ListView {
                     width: parent.width; height: 300 * s; model: typeof sessionModel !== "undefined" ? sessionModel : null; clip: true; spacing: 10 * s
                     delegate: Item {
-                        width: parent.width; height: 54 * s
+                        width: ListView.view ? ListView.view.width : 0; height: 54 * s
                         Rectangle {
                             anchors.fill: parent; radius: 6 * s
                             color: (index === root.sessionIndex) ? "#3b4a6b" : (sM.containsMouse ? "#2a3554" : "transparent")

@@ -109,7 +109,7 @@ Rectangle {
     property var laneNotes: [[], [], [], []]
 
     // Assets
-    FolderListModel { id: fontFolder; folder: Qt.resolvedUrl("font"); nameFilters: ["*.ttf","*.otf"] }
+    FolderListModel { id: fontFolder; folder: Qt.resolvedUrl("font"); showDirs: false; nameFilters: ["*.ttf","*.otf"] }
     FontLoader   { id: mainFont; source: fontFolder.count > 0 ? "font/" + fontFolder.get(0,"fileName") : "" }
     TextConstants { id: textConstants }
 
@@ -491,6 +491,7 @@ Rectangle {
                             property bool wasClicked: false
                             selectByMouse: false
                             Keys.onReturnPressed: if(text.length > 0) root.doAction()
+                            Keys.onEnterPressed: if(text.length > 0) root.doAction()
                             MouseArea { anchors.fill: parent; onClicked: { passField.forceActiveFocus(); passField.wasClicked = true } }
 
                             Text {
@@ -1197,6 +1198,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (passField.text.length === 0) return
         errorMsg.text=""; root.loginPending=true
         var uname=(userHelper.currentItem&&userHelper.currentItem.uLogin)?userHelper.currentItem.uLogin:userModel.lastUser
         sddm.login(uname, passField.text, root.sessionIndex)
