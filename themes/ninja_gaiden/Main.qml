@@ -440,6 +440,7 @@ Rectangle {
                         verticalAlignment: TextInput.AlignVCenter
                         cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                         selectionColor: root.cRed
+                        clip: true
                         property bool wasClicked: false
                         onTextEdited: errText.text = ""
                         Text {
@@ -454,7 +455,7 @@ Rectangle {
                             width: 2 * s; height: 18 * s
                             color: root.cRed
                             anchors.verticalCenter: parent.verticalCenter
-                            x: pwInput.cursorRectangle.x
+                            x: Math.min(pwInput.cursorRectangle.x, pwInput.width - width)
                             visible: pwInput.focus && (pwInput.text.length > 0 || pwInput.wasClicked)
                             SequentialAnimation {
                                 loops: Animation.Infinite; running: customCursor.visible

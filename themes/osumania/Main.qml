@@ -503,9 +503,12 @@ Rectangle {
 
                         // Password Dots
                         Row {
+                            id: passDots
                             anchors.centerIn: parent; spacing: 14*s
+                            // Leave room on both sides for the caret
+                            readonly property int count: Math.min(passField.text.length, Math.max(0, Math.floor((passField.width - 24*s) / (22*s))))
                             Repeater {
-                                model: passField.text.length
+                                model: passDots.count
                                 Rectangle {
                                     width: 8*s; height: 8*s; radius: 4*s; color: root.accentColor
                                     opacity: 0.8
@@ -518,7 +521,7 @@ Rectangle {
                             id: bladeCaret
                             anchors.centerIn: parent
                             // Caret Placement
-                            property real dotsW: Math.max(0, passField.text.length * 22*s - 14*s)
+                            property real dotsW: Math.max(0, passDots.count * 22*s - 14*s)
                             anchors.horizontalCenterOffset: passField.text.length > 0 ? (dotsW/2 + 12*s) : 0
                             width: 2*s; height: 18*s; color: root.accentColor
                             visible: passField.activeFocus && (passField.text.length > 0 || passField.wasClicked)
@@ -590,6 +593,8 @@ Rectangle {
                     Repeater {
                         model: 4
                         Item {
+                            id: diffCard
+                            readonly property var diff: parent.diffs[index]
                             width:180*s; height:240*s
                             Rectangle {
                                 anchors.fill:parent; radius:15*s
@@ -608,7 +613,7 @@ Rectangle {
                                         anchors.horizontalCenter:parent.horizontalCenter; spacing:4*s
                                         Repeater {
                                             model: parent.parent.parent.parent.parent.diffs[index].stars
-                                            Text { text:"★"; color:parent.parent.parent.parent.parent.parent.diffs[index].col; font.pixelSize:14*s }
+                                            Text { text:"★"; color:diffCard.diff.col; font.pixelSize:14*s }
                                         }
                                     }
                                     Text {

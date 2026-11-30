@@ -15,6 +15,7 @@ ShellRoot {
     readonly property var config: sddmShim.config
     readonly property var userModel: sddmShim.userModel
     readonly property var sessionModel: sddmShim.sessionModel
+    readonly property var keyboard: sddmShim.keyboard
     readonly property bool isWayland: Quickshell.env("XDG_SESSION_TYPE") === "wayland"
     property bool authenticated: false
     property bool sessionLocked: true
@@ -31,7 +32,7 @@ ShellRoot {
             shellRoot.authenticated = true
 
             // Hyprland session lock fix
-            if (Quickshell.env("XDG_CURRENT_DESKTOP") === "Hyprland" || Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") !== "") {
+            if (Quickshell.env("XDG_CURRENT_DESKTOP") === "Hyprland" || !!Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")) {
                 Quickshell.execDetached(["hyprctl", "keyword", "misc:allow_session_lock_restore", "1"]);
             }
             Quickshell.execDetached(["loginctl", "unlock-session"]);

@@ -160,9 +160,9 @@ Rectangle {
                 Text { text: (pwd.text.length === 0 && !root.isPwdActive) ? "Enter Password" : ""; color: root.isPwdActive ? root.goldActive : root.goldDim; font.family: mainFont.name; font.pixelSize: 18 * s; Behavior on color { ColorAnimation { duration: 200 } } }
             }
             TextInput {
-                id: pwd; anchors.fill: parent
-                leftPadding: root.isPwdActive ? 24 * s : 48 * s
-                Behavior on leftPadding { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                id: pwd; anchors.fill: parent; clip: true
+                anchors.leftMargin: root.isPwdActive ? 24 * s : 48 * s
+                Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
                 color: root.goldActive; font.family: mainFont.name; font.pixelSize: 18 * s
                 echoMode: TextInput.Password; passwordCharacter: "•"; cursorVisible: false; focus: false
@@ -188,7 +188,7 @@ Rectangle {
                     width: 1.5 * s; height: 16 * s
                     color: root.goldActive
                     anchors.verticalCenter: parent.verticalCenter
-                    x: pwd.cursorRectangle.x
+                    x: Math.min(pwd.cursorRectangle.x, pwd.width - width)
                     visible: pwd.focus && pwd.text.length > 0
 
                     SequentialAnimation {

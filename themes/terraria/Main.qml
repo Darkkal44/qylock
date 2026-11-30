@@ -86,7 +86,7 @@ Rectangle {
     ListView {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null; currentIndex: root.sessionIndex
-        visible: false; width: 0 * s; height: 0 * s
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -342,7 +342,7 @@ Rectangle {
                 
                 TerraButton {
                     visible: !root.isQuickshell
-                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? "World: " + sessionHelper.currentItem.sName : "Select World"
+                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? "World: " + (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "") : "Select World"
                     fontPixelSize: 24
                     onClicked: { if (typeof sessionModel !== "undefined" && sessionModel.rowCount() > 0) root.sessionIndex = (root.sessionIndex + 1) % sessionModel.rowCount() }
                 }

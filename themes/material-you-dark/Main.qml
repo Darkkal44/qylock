@@ -654,7 +654,7 @@ Rectangle {
                         
                         // User Switch
                         Rectangle {
-                            width: userText.implicitWidth + 32 * s
+                            width: userText.width + 32 * s
                             height: 38 * s
                             radius: 19 * s
                             color: userMouse.pressed ? "#201E25" : (userMouse.containsMouse ? "#36343B" : "#2B2930")
@@ -664,6 +664,7 @@ Rectangle {
                             
                             Text {
                                 id: userText
+                                width: Math.min(implicitWidth, 110 * s); elide: Text.ElideRight
                                 anchors.centerIn: parent
                                 text: root.getUserDisplayName().toUpperCase()
                                 font.family: root.sansFont
@@ -688,7 +689,7 @@ Rectangle {
 
                         // Unlock Pill
                         Item {
-                            width: parent.width - (userText.implicitWidth + 32 * s) - 12 * s
+                            width: parent.width - (userText.width + 32 * s) - 12 * s
                             height: 38 * s
                             
                             Rectangle {

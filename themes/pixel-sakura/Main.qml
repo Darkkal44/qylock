@@ -196,6 +196,8 @@ Rectangle {
 
             Text {
                 text: ((userHelper.currentItem && userHelper.currentItem.uName) ? userHelper.currentItem.uName : (userModel.lastUser || "Trainer")).toUpperCase()
+                width: Math.min(implicitWidth, parent.width); elide: Text.ElideRight
+                horizontalAlignment: Text.AlignHCenter
                 color: userMouse.containsMouse ? root.sakuraPink : root.slateDark
                 font.family: pf.name
                 font.pixelSize: 18 * s
@@ -338,7 +340,7 @@ Rectangle {
 
             // Session
             Item {
-                width: 90 * s
+                width: Math.max(90 * s, sessText.width + 20 * s)
                 height: 24 * s
 
                 Row {
@@ -354,6 +356,7 @@ Rectangle {
 
                     Text {
                         id: sessText
+                        width: Math.min(implicitWidth, 120 * s); elide: Text.ElideRight
                         text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "SESSION").toUpperCase()
                         color: sessMouse.containsMouse ? root.sakuraPink : root.slateMid
                         font.family: pf.name

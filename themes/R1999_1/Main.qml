@@ -196,7 +196,7 @@ Rectangle {
             
             TextInput {
                 id: passInput; anchors.fill: parent; verticalAlignment: TextInput.AlignVCenter; horizontalAlignment: TextInput.AlignRight
-                echoMode: TextInput.Password; passwordCharacter: "✦"; inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase; font.family: serifFont.name; font.pixelSize: 22 * s; font.letterSpacing: 10 * s; color: root.fg; focus: true
+                echoMode: TextInput.Password; passwordCharacter: "✦"; inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase; font.family: serifFont.name; font.pixelSize: 22 * s; font.letterSpacing: 10 * s; color: root.fg; focus: true; clip: true
                 property bool wasClicked: false; cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                 selectionColor: root.gold; rightPadding: passInput.text.length > 0 ? 50 * s : 0
                 onTextEdited: errText.text = ""
@@ -214,7 +214,7 @@ Rectangle {
                 
                 Rectangle {
                     id: customCursor; width: 2 * s; height: 24 * s; color: root.gold; anchors.verticalCenter: parent.verticalCenter
-                    x: passInput.cursorRectangle.x; visible: passInput.focus && (passInput.text.length > 0 || passInput.wasClicked)
+                    x: Math.min(passInput.cursorRectangle.x, passInput.width - width); visible: passInput.focus && (passInput.text.length > 0 || passInput.wasClicked)
                     SequentialAnimation {
                         loops: Animation.Infinite; running: customCursor.visible
                         NumberAnimation { target: customCursor; property: "opacity"; from: 1; to: 0.05; duration: 450 }

@@ -335,6 +335,7 @@ Rectangle {
                             horizontalAlignment: TextInput.AlignHCenter; verticalAlignment: TextInput.AlignVCenter
                             cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                             selectionColor: root.gGold
+                            clip: true
                             property bool wasClicked: false
                             onTextEdited: errText.text = ""
                             
@@ -349,7 +350,7 @@ Rectangle {
                                 id: customCursor
                                 width: 3 * s; height: 24 * s; radius: 1; color: root.gGold
                                 anchors.verticalCenter: parent.verticalCenter
-                                x: passIn.cursorRectangle.x
+                                x: Math.min(passIn.cursorRectangle.x, passIn.width - width)
                                 visible: passIn.focus && (passIn.text.length > 0 || passIn.wasClicked)
                                 SequentialAnimation {
                                     loops: Animation.Infinite; running: customCursor.visible

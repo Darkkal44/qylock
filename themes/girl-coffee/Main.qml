@@ -267,6 +267,7 @@ Rectangle {
 
                 Text {
                     id: userNameText
+                    width: Math.min(implicitWidth, parent.parent.width - 13 * s); elide: Text.ElideRight
 
                     text: ((userHelper.currentItem && userHelper.currentItem.uName) ? userHelper.currentItem.uName : (userModel.lastUser || "user")).toUpperCase()
                     color: userArea.containsMouse ? root.cPink : root.cInk
@@ -618,11 +619,12 @@ Rectangle {
                     id: sessBtn
 
                     visible: !root.isQuickshell
-                    width: sessLabel.implicitWidth + 10 * s
+                    width: sessLabel.width + 10 * s
                     height: 32 * s
 
                     Text {
                         id: sessLabel
+                        width: Math.min(implicitWidth, 110 * s); elide: Text.ElideRight
 
                         anchors.centerIn: parent
                         text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "session").toLowerCase()

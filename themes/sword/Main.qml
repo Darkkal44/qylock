@@ -38,7 +38,7 @@ Rectangle {
     ListView {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null; currentIndex: root.sessionIndex
-        visible: false; width: 0 * s; height: 0 * s
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -168,7 +168,7 @@ Rectangle {
                 transform: Translate { id: sTrans; x: 0 }
                 Text { text: "◈"; color: "#405070"; font.pixelSize: 10 * s; anchors.verticalCenter: parent.verticalCenter }
                 Text {
-                    id: sessionLabel; text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Session"
+                    id: sessionLabel; text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Session") : "Session"
                     color: "white"; opacity: 0.6; font.family: shurikenFont.name; font.pixelSize: 12 * s; font.letterSpacing: 1 * s; anchors.verticalCenter: parent.verticalCenter
                 }
             }

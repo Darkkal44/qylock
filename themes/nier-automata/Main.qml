@@ -74,7 +74,7 @@ Rectangle {
     ListView {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null; currentIndex: root.sessionIndex
-        visible: false; width: 0; height: 0
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -494,6 +494,7 @@ Rectangle {
                                 color: rowItem.sel || rowItem.hovered ? root.nierAccent : root.nierText
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.left; anchors.leftMargin: 36 * s
+                                anchors.right: parent.right; anchors.rightMargin: 8 * s; elide: Text.ElideRight
                                 Behavior on color { ColorAnimation { duration: 150 } }
                             }
 
@@ -802,7 +803,8 @@ Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 12 * s; 
                                     font.family: root.fontName; font.pixelSize: 11 * s; font.letterSpacing: 1.0; 
                                     color: (sBtnMa.containsMouse || parent.parent.parent.sessionMenuOpen) ? root.nierAccent : "#b0ac94"; 
-                                    text: "◆ Session: " + ((sessionModel && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "—") 
+                                    anchors.right: parent.right; anchors.rightMargin: 30 * s; elide: Text.ElideRight
+                                    text: "◆ Session: " + ((sessionModel && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "—") : "—") 
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 12 * s

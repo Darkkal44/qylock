@@ -172,7 +172,7 @@ Item {
                 Item {
                     width: 600 * s; height: 60 * s; anchors.horizontalCenter: parent.horizontalCenter
                     TextInput {
-                        id: passInput; width: contentWidth + 10; height: parent.height; anchors.centerIn: parent
+                        id: passInput; width: Math.min(contentWidth + 10, 350 * s); height: parent.height; anchors.centerIn: parent; clip: true
                         verticalAlignment: TextInput.AlignVCenter; horizontalAlignment: TextInput.AlignLeft
                         echoMode: TextInput.Password; passwordCharacter: "✦"; font.family: titleFont.name; font.pixelSize: 32 * s; font.letterSpacing: 15 * s; color: root.fg
                         selectionColor: root.gold; onTextEdited: errText.text = ""
@@ -185,7 +185,7 @@ Item {
                         
                         Rectangle {
                             id: cursorRect; width: 2.2 * s; height: 32 * s; color: root.gold; anchors.verticalCenter: parent.verticalCenter
-                            x: passInput.cursorRectangle.x - (width / 2)
+                            x: Math.max(0, Math.min(passInput.cursorRectangle.x - (width / 2), passInput.width - width))
                             opacity: (passInput.focus && root.interactionMode && (passInput.text.length > 0 || passInput.wasClicked)) ? 1.0 : 0
                             SequentialAnimation {
                                 loops: Animation.Infinite; running: cursorRect.opacity > 0

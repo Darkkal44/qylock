@@ -49,7 +49,7 @@ Rectangle {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null
         currentIndex: root.sessionIndex
-        visible: false; width: 0 * s; height: 0 * s
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -520,7 +520,7 @@ Rectangle {
                 Text {
                     id: sessionLabel
                     text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0)
-                          ? sessionHelper.currentItem.sName : "Session"
+                          ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Session") : "Session"
                     color: "white"; opacity: 0.6
                     font.family: orbitron.name; font.pixelSize: 11 * s; font.letterSpacing: 1 * s
                     anchors.verticalCenter: parent.verticalCenter

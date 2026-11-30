@@ -1406,8 +1406,8 @@ Rectangle {
     SequentialAnimation {
         id: gameShake
         property real intensity: 5*s
-        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: -intensity; to: intensity; duration: 30 }
-        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: intensity; to: -intensity; duration: 30 }
+        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: -gameShake.intensity; to: gameShake.intensity; duration: 30 }
+        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: gameShake.intensity; to: -gameShake.intensity; duration: 30 }
         NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; to: 0; duration: 30 }
     }
 

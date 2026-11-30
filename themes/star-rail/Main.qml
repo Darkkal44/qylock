@@ -149,6 +149,7 @@ Rectangle {
                         return name.toUpperCase()
                     }
                     font.family: mainFont.name; font.pixelSize: 18 * s; font.bold: true; color: "white"; font.letterSpacing: 0.4 * s
+                    width: Math.min(implicitWidth, parent.parent.width - 76 * s); elide: Text.ElideRight
                 }
                 Text { text: "LV. 80 • ASTRAL EXPRESS"; font.family: mainFont.name; font.pixelSize: 9 * s; color: root.srGold; opacity: 0.6; font.letterSpacing: 1.5 * s }
             }
@@ -225,12 +226,12 @@ Rectangle {
                     TextInput {
                         id: passIn; anchors.fill: parent; anchors.bottomMargin: 4 * s; font.family: mainFont.name; font.pixelSize: 18 * s; color: "white"; echoMode: TextInput.Password; passwordCharacter: "✦"
                         verticalAlignment: TextInput.AlignBottom; horizontalAlignment: TextInput.AlignHCenter; cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
-                        selectionColor: root.srGold; property bool wasClicked: false; onActiveFocusChanged: if (!activeFocus && text.length === 0) wasClicked = false
+                        selectionColor: root.srGold; clip: true; property bool wasClicked: false; onActiveFocusChanged: if (!activeFocus && text.length === 0) wasClicked = false
                         onTextEdited: { errText.text = ""; digitAnim.restart(); jitterAnim.restart() }
                         onAccepted: doLogin()
                         Text { text: "ENTER PASSWORD"; font.family: mainFont.name; font.pixelSize: 12 * s; font.letterSpacing: 2 * s; color: "#66ffffff"; anchors.centerIn: parent; anchors.verticalCenterOffset: 4 * s; opacity: passIn.text.length === 0 ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.InOutSine } } }
                         Rectangle {
-                            id: customCursor; width: 2 * s; height: 20 * s; color: root.srGold; anchors.verticalCenter: parent.verticalCenter; x: passIn.cursorRectangle.x; visible: passIn.focus && (passIn.text.length > 0 || passIn.wasClicked)
+                            id: customCursor; width: 2 * s; height: 20 * s; color: root.srGold; anchors.verticalCenter: parent.verticalCenter; x: Math.min(passIn.cursorRectangle.x, passIn.width - width); visible: passIn.focus && (passIn.text.length > 0 || passIn.wasClicked)
                             SequentialAnimation { loops: Animation.Infinite; running: customCursor.visible; NumberAnimation { target: customCursor; property: "opacity"; from: 1; to: 0.05; duration: 450 } NumberAnimation { target: customCursor; property: "opacity"; from: 0.05; to: 1; duration: 450 } }
                         }
                         MouseArea { anchors.fill: parent; onClicked: { passIn.forceActiveFocus(); passIn.wasClicked = true } }
@@ -248,7 +249,7 @@ Rectangle {
                             width: 22 * s; height: 22 * s; radius: 11 * s; color: "transparent"; border.color: root.srGold; border.width: 1.5 * s; anchors.verticalCenter: parent.verticalCenter
                             Canvas { anchors.fill: parent; onPaint: { var ctx = getContext("2d"); ctx.clearRect(0,0,width,height); ctx.strokeStyle = root.srGold; ctx.lineWidth = 1.5 * s; ctx.beginPath(); ctx.moveTo(width*0.3, height*0.5); ctx.lineTo(width*0.45, height*0.65); ctx.lineTo(width*0.7, height*0.35); ctx.stroke(); } }
                         }
-                        Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Select Session"; font.family: mainFont.name; font.pixelSize: 17 * s; color: "white"; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Select Session"; width: Math.min(implicitWidth, 240 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 17 * s; color: "white"; anchors.verticalCenter: parent.verticalCenter }
                     }
                     MouseArea { id: sesMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.sessionPopupOpen = true }
                 }

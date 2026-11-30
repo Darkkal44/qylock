@@ -282,6 +282,7 @@ Item {
                         width: parent.width
                         Text {
                             id: userNameDisplay
+                            width: Math.min(implicitWidth, parent.width - 60 * s); elide: Text.ElideRight
                             text: root.displayUserName
                             font {
                                 family: mainFont.name
