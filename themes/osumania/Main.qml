@@ -505,7 +505,6 @@ Rectangle {
                         Row {
                             id: passDots
                             anchors.centerIn: parent; spacing: 14*s
-                            // Leave room on both sides for the caret
                             readonly property int count: Math.min(passField.text.length, Math.max(0, Math.floor((passField.width - 24*s) / (22*s))))
                             Repeater {
                                 model: passDots.count

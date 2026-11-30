@@ -155,7 +155,6 @@ Item {
         }
     }
 
-    // SDDM provides this to themes; Quickshell can't toggle lock keys
     property var keyboard: QtObject {
         property bool numLock: false
         property bool capsLock: false
@@ -171,7 +170,6 @@ Item {
             if (!pam.active) {
                 pam.start();
             } else if (pam.responseRequired) {
-                // PAM is still waiting from an earlier (e.g. empty) attempt
                 pam.deliver();
             }
         }

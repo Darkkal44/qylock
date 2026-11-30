@@ -565,7 +565,6 @@ Item {
                 transformOrigin: Item.Right
                 opacity: root.selectedIndex === root.selPassword ? 1.0 : 0.7
                 Repeater {
-                    // only as many markers as fit across the field
                     readonly property real markerStep: root.menuFontSize * 0.4 + passwordDots.spacing
                     model: Math.min(passInput.text.length, Math.floor((passInput.width + passwordDots.spacing) / markerStep))
                     delegate: Image {

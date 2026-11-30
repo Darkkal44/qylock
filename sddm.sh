@@ -9,6 +9,7 @@ THEMES_DIR="$SCRIPT_DIR/themes"
 SYSTEM_THEMES_DIR="/usr/share/sddm/themes"
 SDDM_CONF_DIR="/etc/sddm.conf.d"
 SDDM_CONF="$SDDM_CONF_DIR/theme.conf"
+SDDM_MAIN_CONF="/etc/sddm.conf"
 
 # Reset Colors
 trap 'echo -ne "\033[0m"' EXIT
@@ -313,7 +314,7 @@ INSTALL_NAME="${INSTALL_NAME:-$SELECTED_THEME}"
 substep "Selected: ${C_ACCENT}${SELECTED_THEME}${C_RESET}"
 
 # Font Check
-FONT_COUNT=$(ls -1 "$THEMES_DIR/$SELECTED_THEME/font" 2>/dev/null | { grep -E "\.(ttf|otf)$" || test $? = 1; } | wc -l)
+FONT_COUNT=$({ ls -1 "$THEMES_DIR/$SELECTED_THEME/font" 2>/dev/null || true; } | { grep -E "\.(ttf|otf)$" || test $? = 1; } | wc -l)
 if [ "$FONT_COUNT" -eq 0 ]; then
     echo -e "${C_YELLOW}${C_BOLD} ╭─   MISSING FONT DETECTED${C_RESET}"
     echo -e "${C_YELLOW}${C_BOLD} │${C_RESET}  ${C_DIM}This theme looks better with its specific font!${C_RESET}"
@@ -355,6 +356,12 @@ else
             echo -e "\n[Theme]\nCurrent=$INSTALL_NAME" | sudo tee -a "$SDDM_CONF" > /dev/null
         fi
     fi
+fi
+
+THEME_LINE='^[[:space:]]*Current[[:space:]]*='
+if [ -f "$SDDM_MAIN_CONF" ] && sed -n '/^\[Theme\]/,/^\[/p' "$SDDM_MAIN_CONF" | grep "$THEME_LINE" > /dev/null; then
+    substep "Updating the theme set in $SDDM_MAIN_CONF..."
+    sudo sed -i "/^\[Theme\]/,/^\[/ s|$THEME_LINE.*|Current=$INSTALL_NAME|" "$SDDM_MAIN_CONF"
 fi
 
 success "Theme '$INSTALL_NAME' is now active!"
