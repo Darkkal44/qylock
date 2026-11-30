@@ -3,6 +3,7 @@ Name=skyrim
 Description=Skyrim Qylock Theme
 Author=david-sds
 Type=sddm-theme
+Screenshot=preview.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6

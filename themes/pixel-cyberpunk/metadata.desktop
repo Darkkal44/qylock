@@ -3,6 +3,7 @@ Name=pixel-cyberpunk
 Description=Pixel Cyberpunk Qylock Theme
 Author=Darkkal44
 Type=sddm-theme
+Screenshot=preview.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6
