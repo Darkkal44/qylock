@@ -402,6 +402,7 @@ Rectangle {
                         Text {
                             text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0)
                                   ? sessionHelper.currentItem.sName : "Select Realm"
+                                  width: Math.min(implicitWidth, parent.width - 100 * s); elide: Text.ElideRight
                             anchors.centerIn: parent
                             font.family: mainFont.name
                             font.pixelSize: 18 * s
@@ -583,7 +584,7 @@ Rectangle {
                             Behavior on color { ColorAnimation { duration: 200 } }
 
                             Text {
-                                text: model.name.toUpperCase(); anchors.centerIn: parent
+                                text: model.name.toUpperCase(); anchors.centerIn: parent; width: parent.width - 24 * s; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                 font.family: mainFont.name; font.pixelSize: 18 * s; color: "#ece5d8"
                                 font.letterSpacing: 1 * s
                             }

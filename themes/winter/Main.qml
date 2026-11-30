@@ -285,7 +285,7 @@ Item {
         Rectangle {
             anchors.left: parent.left; anchors.leftMargin: 50 * s
             anchors.bottom: parent.bottom; anchors.bottomMargin: 100 * s
-            width: 220 * s; height: (typeof sessionModel !== "undefined" ? sessionModel.count : 0) * 45 * s + 20 * s
+            width: 300 * s; height: (typeof sessionModel !== "undefined" ? sessionModel.count : 0) * 45 * s + 20 * s
             color: "#d005080c"; border.color: "#33cde4ef"; border.width: 1; radius: 4 * s
             opacity: root.sessionMenuOpen && !root.isQuickshell ? 1.0 : 0.0
             scale: root.sessionMenuOpen && !root.isQuickshell ? 1.0 : 0.96
@@ -302,6 +302,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: (model.name || "UNNAMED").toUpperCase()
+                        width: parent.width - 12 * s; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                         font.family: mainFont.name; font.pixelSize: 13 * s; font.letterSpacing: 2 * s
                         color: index === root.sessionIndex ? root.accent : (sDelMa.containsMouse ? root.textPrimary : root.textSecondary)
                         font.weight: index === root.sessionIndex ? Font.Bold : Font.Normal

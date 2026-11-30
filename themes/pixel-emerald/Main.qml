@@ -281,7 +281,7 @@ Rectangle {
         id: sessionWidget
         anchors.bottom: parent.bottom; anchors.left: parent.left
         anchors.bottomMargin: (24 + 18 * root.ui) * s; anchors.leftMargin: 44 * s
-        width: 240 * s
+        width: 300 * s
         height: sessionPill.height + sessionDropdown.height
         opacity: root.ui
         visible: !root.isQuickshell
@@ -324,6 +324,7 @@ Rectangle {
 
                         Text {
                             text: model.name.toUpperCase()
+                            anchors.right: parent.right; anchors.rightMargin: 6 * s; elide: Text.ElideRight
                             font.family: pf.name; font.pixelSize: 9 * s
                             font.letterSpacing: (isActive || hovered) ? 2 * s : 1 * s
                             color: isActive ? root.inkDark : root.inkMid

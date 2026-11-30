@@ -624,7 +624,7 @@ Rectangle {
 
                     Text {
                         id: sessLabel
-                        width: Math.min(implicitWidth, 110 * s); elide: Text.ElideRight
+                        width: Math.min(implicitWidth, 150 * s); elide: Text.ElideRight
 
                         anchors.centerIn: parent
                         text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "session").toLowerCase()

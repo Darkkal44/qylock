@@ -356,7 +356,7 @@ Rectangle {
 
                     Text {
                         id: sessText
-                        width: Math.min(implicitWidth, 120 * s); elide: Text.ElideRight
+                        width: Math.min(implicitWidth, 280 * s); elide: Text.ElideRight
                         text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "SESSION").toUpperCase()
                         color: sessMouse.containsMouse ? root.sakuraPink : root.slateMid
                         font.family: pf.name

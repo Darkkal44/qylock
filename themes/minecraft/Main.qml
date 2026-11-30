@@ -314,8 +314,8 @@ Rectangle {
         property int horizontalAlignment: Text.AlignLeft
         property int shadowOffset: 2 * s
         implicitWidth: fore.implicitWidth + 8 * s; implicitHeight: fore.implicitHeight + 2 * s
-        Text { x: shadowOffset; y: shadowOffset; width: parent.width; text: label; color: root.mcTextShadow; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
-        Text { id: fore; width: parent.width; text: label; color: textColor; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
+        Text { x: shadowOffset; y: shadowOffset; width: parent.width; elide: Text.ElideRight; text: label; color: root.mcTextShadow; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
+        Text { id: fore; width: parent.width; elide: Text.ElideRight; text: label; color: textColor; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
     }
     
     component McTextField: Item {
@@ -351,6 +351,7 @@ Rectangle {
                 
                 McText { 
                     anchors.centerIn: parent
+                    width: Math.min(implicitWidth, parent.width - 16 * s)
                     label: mcBtn.label; textColor: mcMouse.containsMouse ? root.mcTextYellow : root.mcTextWhite; pixelSize: 18 * s 
                     shadowOffset: mcMouse.pressed ? 3 * s : 2 * s
                 }

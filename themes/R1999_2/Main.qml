@@ -240,7 +240,7 @@ Item {
         Item {
             id: sMenu
             anchors.bottom: parent.top; anchors.bottomMargin: 20 * s
-            anchors.left: parent.left; width: 320 * s
+            anchors.left: parent.left; width: 360 * s
             height: root.sessionMenuOpen ? (40 * s * (typeof sessionModel !== "undefined" ? sessionModel.rowCount() : 0)) + 20 : 0; clip: true
             Behavior on height { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
             
@@ -252,10 +252,10 @@ Item {
                 Repeater {
                     model: typeof sessionModel !== "undefined" ? sessionModel : null
                     delegate: Item {
-                        width: 280 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
+                        width: 345 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
                         Text { text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; opacity: (root.sessionIndex === index || itemHover) ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
                         Text {
-                            text: model.name.toUpperCase(); font.family: titleFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s
+                            text: model.name.toUpperCase(); anchors.right: parent.right; anchors.rightMargin: 12 * s; elide: Text.ElideRight; font.family: titleFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s
                             color: root.fg; opacity: (root.sessionIndex === index || itemHover) ? 1.0 : 0.4
                             anchors.left: parent.left; anchors.leftMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter
                             Behavior on opacity { NumberAnimation { duration: 200 } }

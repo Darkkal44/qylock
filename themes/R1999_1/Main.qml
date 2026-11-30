@@ -267,10 +267,10 @@ Rectangle {
                     Repeater {
                         model: typeof sessionModel !== "undefined" ? sessionModel : null
                         delegate: Item {
-                            width: 250 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
+                            width: 305 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
                             Text { text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
                             Text {
-                                text: model.name.toUpperCase(); font.family: serifFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s; color: root.fg; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0.4
+                                text: model.name.toUpperCase(); anchors.right: parent.right; elide: Text.ElideRight; font.family: serifFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s; color: root.fg; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0.4
                                 anchors.left: parent.left; anchors.leftMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter; Behavior on opacity { NumberAnimation { duration: 200 } }
                             }
                             MouseArea { id: mMa; anchors.fill: parent; hoverEnabled: true; onClicked: { root.sessionIndex = index; root.sessionMenuOpen = false } }

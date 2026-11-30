@@ -300,7 +300,7 @@ Rectangle {
                                 id: selIndicator; width: 32 * s; height: 32 * s; radius: 16 * s; anchors.verticalCenter: parent.verticalCenter; color: (index === root.sessionIndex) ? root.srGold : "transparent"; border.color: root.srGold; border.width: 1.5 * s
                                 Text { text: "✓"; visible: index === root.sessionIndex; anchors.centerIn: parent; color: "black"; font.bold: true }
                             }
-                            Text { text: model.name.toUpperCase(); anchors.left: selIndicator.right; anchors.leftMargin: 16 * s; anchors.verticalCenter: parent.verticalCenter; font.family: mainFont.name; font.pixelSize: 18 * s; color: (index === root.sessionIndex || sesItemMouse.containsMouse) ? "white" : root.srGhost; font.letterSpacing: 1.5 * s }
+                            Text { text: model.name.toUpperCase(); anchors.right: parent.right; anchors.rightMargin: 16 * s; elide: Text.ElideRight; anchors.left: selIndicator.right; anchors.leftMargin: 16 * s; anchors.verticalCenter: parent.verticalCenter; font.family: mainFont.name; font.pixelSize: 18 * s; color: (index === root.sessionIndex || sesItemMouse.containsMouse) ? "white" : root.srGhost; font.letterSpacing: 1.5 * s }
                         }
                         MouseArea { id: sesItemMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { root.sessionIndex = index; root.sessionPopupOpen = false } }
                     }

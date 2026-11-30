@@ -841,6 +841,7 @@ Rectangle {
                                     Text {
                                         anchors.centerIn: parent
                                         text: model.name.toUpperCase()
+                                        width: parent.width - 16 * s; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                         font.family: root.fontName; font.pixelSize: 10 * s; font.letterSpacing: 1.5
                                         color: sItemMa.containsMouse || root.sessionIndex === index ? root.nierAccent : root.nierTextMid
                                     }
