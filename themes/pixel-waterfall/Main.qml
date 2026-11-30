@@ -70,7 +70,6 @@ Rectangle {
 
     Component.onCompleted: {
         fadeAnim.start();
-        keyboard.numLock = true;
     }
 
     NumberAnimation {

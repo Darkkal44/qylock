@@ -11,14 +11,13 @@ Item {
     readonly property real s: width / 1920   // UI scale relative to 1080p
 
     // ---- SDDM globals -----------------------------------------------------
-    // sddm, userModel, sessionModel and keyboard are context properties that the
+    // sddm, userModel and sessionModel are context properties that the
     // SDDM greeter injects at runtime, so the linter can't know them. They're only
     // read here; each is null when not running under SDDM (e.g. Quickshell).
     // qmllint disable unqualified
     readonly property var sddmApi: typeof sddm !== "undefined" ? sddm : null
     readonly property var users: typeof userModel !== "undefined" ? userModel : null
     readonly property var sessions: typeof sessionModel !== "undefined" ? sessionModel : null
-    readonly property var keyboardApi: typeof keyboard !== "undefined" ? keyboard : null
     // qmllint enable unqualified
 
     readonly property bool isQuickshell: !sddmApi || sddmApi.hostName === undefined
@@ -255,9 +254,6 @@ Item {
         interval: 1000
         onTriggered: root.loginError = false
     }
-
-    Component.onCompleted: if (keyboardApi)
-        keyboardApi.numLock = true
 
     // ---- Keyboard ---------------------------------------------------------
 

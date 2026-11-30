@@ -60,7 +60,6 @@ Item {
         running: true
         onTriggered: passInput.forceActiveFocus() 
     }
-    Component.onCompleted: keyboard.numLock = true
 
     // Environment
     Rectangle { anchors.fill: parent; color: "#0a0a09"; z: -2000 }

@@ -74,7 +74,7 @@ Rectangle {
 
     // Logic
     Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
     NumberAnimation { id: fadeAnim; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutCubic }
 
     // Background Image

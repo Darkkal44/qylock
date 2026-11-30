@@ -112,7 +112,6 @@ Rectangle {
 
     Component.onCompleted: {
         fadeAnim.start();
-        if (typeof keyboard !== "undefined") keyboard.numLock = true;
     }
 
     SequentialAnimation {

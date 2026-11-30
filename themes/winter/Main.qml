@@ -54,7 +54,6 @@ Item {
     }
 
     Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
-    Component.onCompleted: keyboard.numLock = true
 
     // Background
     Rectangle { anchors.fill: parent; color: "#05080c"; z: -1000 }

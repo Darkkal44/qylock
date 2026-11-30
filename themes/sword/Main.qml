@@ -50,7 +50,7 @@ Rectangle {
     }
 
     // Animation
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
 
     Timer { interval: 300; running: true; onTriggered: passwordField.forceActiveFocus() }
 

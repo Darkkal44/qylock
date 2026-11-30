@@ -31,7 +31,6 @@ Rectangle {
 
     Component.onCompleted: {
         entryAnim.start();
-        keyboard.numLock = true;
     }
 
     // Cursor Fix

@@ -51,7 +51,7 @@ Rectangle {
     }
 
     // Animation
-    Component.onCompleted: { bootAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { bootAnim.start() }
 
     Timer { interval: 300; running: true; onTriggered: inputFocus.forceActiveFocus() }
 
