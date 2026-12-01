@@ -10,6 +10,7 @@ SYSTEM_THEMES_DIR="/usr/share/sddm/themes"
 SDDM_CONF_DIR="/etc/sddm.conf.d"
 SDDM_CONF="$SDDM_CONF_DIR/theme.conf"
 SDDM_MAIN_CONF="/etc/sddm.conf"
+SDDM_VENDOR_DIR="/usr/lib/sddm/sddm.conf.d"
 
 # Reset Colors
 trap 'echo -ne "\033[0m"' EXIT
@@ -360,6 +361,35 @@ THEME_LINE='^[[:space:]]*Current[[:space:]]*='
 if [ -f "$SDDM_MAIN_CONF" ] && sed -n '/^\[Theme\]/,/^\[/p' "$SDDM_MAIN_CONF" | grep "$THEME_LINE" > /dev/null; then
     substep "Updating the theme set in $SDDM_MAIN_CONF..."
     sudo sed -i "/^\[Theme\]/,/^\[/ s|$THEME_LINE.*|Current=$INSTALL_NAME|" "$SDDM_MAIN_CONF"
+fi
+
+IM_LINE='^[[:space:]]*InputMethod[[:space:]]*='
+IM_VALUE="qtvirtualkeyboard"
+IM_SOURCE=""
+for conf in "$SDDM_VENDOR_DIR"/* "$SDDM_CONF_DIR"/* "$SDDM_MAIN_CONF"; do
+    [ -f "$conf" ] || continue
+    line=$(sed -n '/^\[General\]/,/^\[/p' "$conf" 2>/dev/null | grep -E "$IM_LINE" | tail -n 1) || continue
+    IM_VALUE=$(echo "${line#*=}" | tr -d '[:space:]')
+    IM_SOURCE="$conf"
+done
+
+if [[ "$IM_VALUE" == *virtualkeyboard* ]]; then
+    info "SDDM's virtual keyboard is enabled"
+    substep "It can pop up over the theme on its own."
+    substep "Keep it if you need it for a touchscreen or accessibility."
+    echo -ne "${C_MAIN}${C_BOLD} ╰─ ${C_YELLOW}Turn it off? (y/N): ${C_RESET}"
+    read -rp "" KEYBOARD_OPT || KEYBOARD_OPT=""
+    if [[ "$KEYBOARD_OPT" =~ ^[Yy]$ ]]; then
+        if [[ -n "$IM_SOURCE" && "$IM_SOURCE" != "$SDDM_VENDOR_DIR"/* ]]; then
+            sudo sed -i "/^\[General\]/,/^\[/ s|$IM_LINE.*|InputMethod=|" "$IM_SOURCE"
+            substep "Disabled in $IM_SOURCE"
+        else
+            echo -e "\n[General]\nInputMethod=" | sudo tee -a "$SDDM_CONF_DIR/virtualkeyboard.conf" > /dev/null
+            substep "Disabled in $SDDM_CONF_DIR/virtualkeyboard.conf"
+        fi
+    else
+        substep "Virtual keyboard left as it is."
+    fi
 fi
 
 success "Theme '$INSTALL_NAME' is now active!"

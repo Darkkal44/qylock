@@ -65,6 +65,7 @@ Some themes rely on fonts that cannot be bundled here (copyright issues). Downlo
 | Minecraft | Minecraft Regular | `minecraft.ttf` |
 | Honkai: Star Rail | DIN Next | `font.ttf` |
 | osu! | Torus Regular | `Torus Regular.otf` |
+| BioShock Infinite | Steelfish (Typodermic) | any `steelfish*.otf` / `.ttf` |
 
 </details>
 
@@ -228,7 +229,7 @@ For the Quickshell lockscreen, bind your WM keybind to `qylock-lock` (instead of
 <br>
 
 #### ⌨️ Virtual Keyboard popping up?
-If the virtual keyboard keeps opening on its own at startup, you can disable it in your SDDM config:
+If the virtual keyboard keeps opening on its own at startup, run `./sddm.sh` again and answer `y` when it offers to turn it off. To do it by hand instead:
 
 1. Open `/etc/sddm.conf.d/virtualkeyboard.conf` as root.
 2. Under the `[General]` section, set `InputMethod` to empty:
@@ -476,7 +477,10 @@ If you encounter library errors at the login screen:
 <b>Skyrim</b><br><br>
 <img src="./Assets/skyrim.gif" width="100%" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"/>
 </td>
-<td align="center" width="50%" style="padding: 15px; border: none;"></td>
+<td align="center" width="50%" style="padding: 15px; border: none;">
+<b>BioShock Infinite</b><br><br>
+<img src="./Assets/bioshock-infinite.gif" width="100%" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"/>
+</td>
 </tr>
 </table>
 </div>
@@ -515,7 +519,7 @@ Huge thanks to all the amazing artists for these wallpapers and fonts! Here's wh
 | **NieR: Automata** | [Reddit](https://www.reddit.com/r/nier/comments/7nqcy7/the_final_nier_automata_title_screen_made_into/) | FOT-Rodin Pro DB | **Reverse: 1999** | [Taptap](https://www.taptap.com/topic/21175628) | Outfit |
 | **Clockwork** | [WallsFlow](https://wallsflow.com/live-wallpapers/abstract/321-clock-mechanism-live-wallpaper.html) | Orbitron | **Terraria** | [Terraria Forums](https://forums.terraria.org/index.php?threads/terraria-desktop-wallpapers.12644/) | Andy Bold |
 | **Ninja Gaiden** | [Noisy Pixel](https://noisypixel.net/ninja-gaiden-4-wallpapers-art-team/) | Tektur | **Windows 7** | [WallpaperAccess](https://wallpaperaccess.com/windows-7-lock-screen) | Segoe UI |
-| **Skyrim** | [The Elder Scrolls V: Skyrim](https://elderscrolls.bethesda.net/en/skyrim) | Futura Condensed Light | - | - | - |
+| **Skyrim** | [The Elder Scrolls V: Skyrim](https://elderscrolls.bethesda.net/en/skyrim) | Futura Condensed Light | **BioShock Infinite** | Game footage (fan theme) | Steelfish (falls back to Oswald) |
 
 <br>
 
