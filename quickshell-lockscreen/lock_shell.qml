@@ -41,6 +41,8 @@ ShellRoot {
             let delay = 100;
             if (activeTheme.includes("clockwork") && sddmShim.config.enableWindup === "true") {
                 delay = 500;
+            } else if (activeTheme.includes("bioshock-infinite")) {
+                delay = 900;
             }
             quitTimer.interval = delay;
             quitTimer.start()

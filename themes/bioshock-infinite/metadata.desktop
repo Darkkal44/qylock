@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=bioshock-infinite
+Description=BioShock Infinite Qylock Theme
+Author=Darkkal44
+Type=sddm-theme
+Screenshot=preview.jpg
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6
