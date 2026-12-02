@@ -443,8 +443,7 @@ Rectangle {
                     }
 
                     Label {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        anchors.horizontalCenterOffset: -6 * stage.k
+                        x: board.width / 2 - 6 * stage.k - width / 2
                         y: 122 * stage.k - height / 2
                         text: root.optItems[root.optSel].hint
                         size: 31 * stage.k
