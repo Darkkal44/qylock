@@ -20,6 +20,9 @@ ShellRoot {
     property bool authenticated: false
     property bool sessionLocked: true
     property bool isTesting: Quickshell.env("QS_TESTING") === "1"
+    readonly property string exitOverlay: isWayland ? (sddmShim.config.exitOverlay || "") : ""
+    property bool exiting: false
+    signal playExit()
 
     SddmShim {
         id: sddmShim
@@ -38,6 +41,13 @@ ShellRoot {
             Quickshell.execDetached(["loginctl", "unlock-session"]);
 
             // Dynamic exit delay
+            if (shellRoot.exitOverlay !== "") {
+                shellRoot.exiting = true;
+                unlockTimer.start();
+                quitTimer.interval = 4000;
+                quitTimer.start();
+                return;
+            }
             let delay = 100;
             if (activeTheme.includes("clockwork") && sddmShim.config.enableWindup === "true") {
                 delay = 500;
@@ -55,6 +65,44 @@ ShellRoot {
         onTriggered: {
             shellRoot.sessionLocked = false
             Qt.quit()
+        }
+    }
+
+    Timer {
+        id: unlockTimer
+        interval: 520
+        onTriggered: {
+            shellRoot.sessionLocked = false
+            shellRoot.playExit()
+        }
+    }
+
+    Variants {
+        model: shellRoot.exiting ? Quickshell.screens : []
+        delegate: PanelWindow {
+            required property var modelData
+            screen: modelData
+            anchors { top: true; bottom: true; left: true; right: true }
+            exclusionMode: ExclusionMode.Ignore
+            color: "transparent"
+            mask: Region {}
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+            Loader {
+                id: exitLoader
+                anchors.fill: parent
+                source: "file://" + shellRoot.themePath + "/" + shellRoot.exitOverlay
+                onStatusChanged: if (status === Loader.Error) Qt.quit()
+            }
+            Connections {
+                target: shellRoot
+                function onPlayExit() { if (exitLoader.item) exitLoader.item.start() }
+            }
+            Connections {
+                target: exitLoader.item
+                function onFinished() { Qt.quit() }
+            }
         }
     }
 

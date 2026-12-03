@@ -482,6 +482,13 @@ If you encounter library errors at the login screen:
 <img src="./Assets/bioshock-infinite.gif" width="100%" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"/>
 </td>
 </tr>
+<tr>
+<td align="center" width="50%" style="padding: 15px; border: none;">
+<b>Paper Mario: The Thousand-Year Door</b><br><br>
+<img src="./Assets/paper-mario.gif" width="100%" style="border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);"/>
+</td>
+<td></td>
+</tr>
 </table>
 </div>
 
@@ -520,6 +527,7 @@ Huge thanks to all the amazing artists for these wallpapers and fonts! Here's wh
 | **Clockwork** | [WallsFlow](https://wallsflow.com/live-wallpapers/abstract/321-clock-mechanism-live-wallpaper.html) | Orbitron | **Terraria** | [Terraria Forums](https://forums.terraria.org/index.php?threads/terraria-desktop-wallpapers.12644/) | Andy Bold |
 | **Ninja Gaiden** | [Noisy Pixel](https://noisypixel.net/ninja-gaiden-4-wallpapers-art-team/) | Tektur | **Windows 7** | [WallpaperAccess](https://wallpaperaccess.com/windows-7-lock-screen) | Segoe UI |
 | **Skyrim** | [The Elder Scrolls V: Skyrim](https://elderscrolls.bethesda.net/en/skyrim) | Futura Condensed Light | **BioShock Infinite** | Game footage (fan theme) | Steelfish (falls back to Oswald) |
+| **Paper Mario: TTYD** | Game footage (fan theme) | Itim | | | |
 
 <br>
 
