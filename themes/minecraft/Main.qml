@@ -21,7 +21,7 @@ Rectangle {
 
     // State
     property int sessionIndex: (typeof sessionModel !== "undefined" && sessionModel.lastIndex >= 0) ? sessionModel.lastIndex : 0
-    property int userIndex: 0
+    property int userIndex: (typeof userModel !== "undefined" && userModel.lastIndex >= 0) ? userModel.lastIndex : 0
     property bool sessionPopupOpen: false
     property real uiOpacity: 0
     
@@ -162,6 +162,7 @@ Rectangle {
                     onTextEdited: errText.text = ""
                     KeyNavigation.tab: loginBtn; KeyNavigation.backtab: rebootBtn
                     Keys.onReturnPressed: doLogin()
+                    Keys.onEnterPressed: doLogin()
                     
                     Text {
                         anchors.fill: parent; verticalAlignment: Text.AlignVCenter; anchors.leftMargin: 2 * s
@@ -294,9 +295,11 @@ Rectangle {
 
     // Boot
     NumberAnimation { id: fadeIn; target: root; property: "uiOpacity"; to: 1; duration: 1000; easing.type: Easing.OutCubic }
-    Component.onCompleted: { fadeIn.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeIn.start() }
+    Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
 
-    function doLogin() { 
+    function doLogin() {
+        if (passInput.text.length === 0) return
         var lName = (userHelper.currentItem && userHelper.currentItem.uLogin !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(lName, passInput.text, root.sessionIndex) 
     }
@@ -314,8 +317,8 @@ Rectangle {
         property int horizontalAlignment: Text.AlignLeft
         property int shadowOffset: 2 * s
         implicitWidth: fore.implicitWidth + 8 * s; implicitHeight: fore.implicitHeight + 2 * s
-        Text { x: shadowOffset; y: shadowOffset; width: parent.width; text: label; color: root.mcTextShadow; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
-        Text { id: fore; width: parent.width; text: label; color: textColor; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
+        Text { x: shadowOffset; y: shadowOffset; width: parent.width; elide: Text.ElideRight; text: label; color: root.mcTextShadow; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
+        Text { id: fore; width: parent.width; elide: Text.ElideRight; text: label; color: textColor; font.family: mcFont.name; font.pixelSize: pixelSize; horizontalAlignment: parent.horizontalAlignment }
     }
     
     component McTextField: Item {
@@ -351,6 +354,7 @@ Rectangle {
                 
                 McText { 
                     anchors.centerIn: parent
+                    width: Math.min(implicitWidth, parent.width - 16 * s)
                     label: mcBtn.label; textColor: mcMouse.containsMouse ? root.mcTextYellow : root.mcTextWhite; pixelSize: 18 * s 
                     shadowOffset: mcMouse.pressed ? 3 * s : 2 * s
                 }

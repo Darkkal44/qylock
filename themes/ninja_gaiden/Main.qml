@@ -66,7 +66,7 @@ Rectangle {
     // Background
     Image {
         anchors.fill: parent
-        source: config.background
+        source: config.background || "bg.png"
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         smooth: true
@@ -332,6 +332,7 @@ Rectangle {
             Keys.onUpPressed:    { currentIndex = Math.max(0, currentIndex - 1); pwInput.focus = false }
             Keys.onDownPressed:  { currentIndex = Math.min(model.length - 1, currentIndex + 1); pwInput.focus = false }
             Keys.onReturnPressed: { handleSelection(currentIndex) }
+            Keys.onEnterPressed: { handleSelection(currentIndex) }
 
             delegate: Item {
                 id: dlg
@@ -440,6 +441,7 @@ Rectangle {
                         verticalAlignment: TextInput.AlignVCenter
                         cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                         selectionColor: root.cRed
+                        clip: true
                         property bool wasClicked: false
                         onTextEdited: errText.text = ""
                         Text {
@@ -454,7 +456,7 @@ Rectangle {
                             width: 2 * s; height: 18 * s
                             color: root.cRed
                             anchors.verticalCenter: parent.verticalCenter
-                            x: pwInput.cursorRectangle.x
+                            x: Math.min(pwInput.cursorRectangle.x, pwInput.width - width)
                             visible: pwInput.focus && (pwInput.text.length > 0 || pwInput.wasClicked)
                             SequentialAnimation {
                                 loops: Animation.Infinite; running: customCursor.visible
@@ -470,6 +472,7 @@ Rectangle {
                             }
                         }
                         Keys.onReturnPressed: { doLogin() }
+                        Keys.onEnterPressed: { doLogin() }
                         Keys.onEscapePressed:  { menuList.focus = true }
                         onTextChanged: {
                             if (text.length > 0) slashAnim.restart()
@@ -498,7 +501,7 @@ Rectangle {
                 visible: !root.isQuickshell
                 Text {
                     visible: menuList.currentIndex !== 2
-                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Default"
+                    text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Default") : "Default"
                     font.family: root.fn; font.pixelSize: 12 * s
                     color: root.cFgDim
                     anchors.left: parent.left; anchors.leftMargin: 14 * s
@@ -508,7 +511,7 @@ Rectangle {
                     visible: menuList.currentIndex === 2
                     anchors.fill: parent
                     Text {
-                        text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Default"
+                        text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Default") : "Default"
                         font.family: root.fn; font.pixelSize: 12 * s; color: root.cFg
                         anchors.left: parent.left; anchors.leftMargin: 14 * s
                         anchors.verticalCenter: parent.verticalCenter
@@ -595,7 +598,6 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        keyboard.numLock = true
         if (typeof userModel !== "undefined" && userModel.lastIndex >= 0) root.currentUserIndex = userModel.lastIndex
         pwInput.forceActiveFocus()
     }

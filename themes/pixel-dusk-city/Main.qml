@@ -49,7 +49,7 @@ Rectangle {
     // Auto-focus fix for Quickshell (Loader does not propagate focus: true)
     Timer { interval: 300; running: true; onTriggered: passwordField.forceActiveFocus() }
 
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
     NumberAnimation { id: fadeAnim; target: root; property: "ui"; from: 0; to: 1; duration: 1800; easing.type: Easing.OutCubic }
 
     // Background
@@ -213,7 +213,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: -1 * s
                     color: root.textWhite
                     font.family: pfReg.name; font.pixelSize: 14 * s; font.letterSpacing: 3 * s
-                    echoMode: TextInput.Password; onTextEdited: err.text = ""; passwordCharacter: "─"
+                    echoMode: TextInput.Password; onTextEdited: errorMessage.text = ""; passwordCharacter: "─"
                     focus: true; clip: true
                     cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                     selectionColor: root.amberHot
@@ -380,6 +380,7 @@ Rectangle {
         }
     }
     function doLogin() {
+        if (passwordField.text.length === 0) return
         var uname = (userHelper.currentItem && userHelper.currentItem.uLogin)
                     ? userHelper.currentItem.uLogin : userModel.lastUser
         sddm.login(uname, passwordField.text, root.sessionIndex)

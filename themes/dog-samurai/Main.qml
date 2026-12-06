@@ -74,12 +74,12 @@ Item {
 
     // Login
     function login() {
+        if (passInput.text.length === 0) return
         var n = (userHelper.currentItem && userHelper.currentItem.uName !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(n, passInput.text, root.sessionIndex)
     }
 
     Component.onCompleted: {
-        keyboard.numLock = true
         if (userHelper.currentItem && userHelper.currentItem.uName) {
             root.displayUserName = userHelper.currentItem.uName.toUpperCase()
         } else if (typeof userModel !== "undefined" && userModel.lastUser) {
@@ -118,7 +118,7 @@ Item {
     }
     MediaPlayer {
         id: player
-        source: "bg.mp4"
+        source: config.background || "bg.mp4"; autoPlay: true
         videoOutput: bgVideo
         loops: MediaPlayer.Infinite
         Component.onCompleted: player.play() 
@@ -282,6 +282,7 @@ Item {
                         width: parent.width
                         Text {
                             id: userNameDisplay
+                            width: Math.min(implicitWidth, parent.width - 60 * s); elide: Text.ElideRight
                             text: root.displayUserName
                             font {
                                 family: mainFont.name

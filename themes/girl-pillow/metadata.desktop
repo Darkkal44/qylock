@@ -3,6 +3,7 @@ Name=girl-pillow
 Description=Girl Pillow
 Author=Darkkal44
 Type=sddm-theme
+Screenshot=preview.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6

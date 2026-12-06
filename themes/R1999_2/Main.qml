@@ -55,7 +55,7 @@ Item {
     Rectangle { anchors.fill: parent; color: "#000000"; z: -1000 }
     
     MediaPlayer { 
-        id: player; source: "bg.mp4"; videoOutput: bgVideo; loops: MediaPlayer.Infinite
+        id: player; source: config.background || "bg.mp4"; autoPlay: true; videoOutput: bgVideo; loops: MediaPlayer.Infinite
         Component.onCompleted: player.play()
     }
     
@@ -172,7 +172,7 @@ Item {
                 Item {
                     width: 600 * s; height: 60 * s; anchors.horizontalCenter: parent.horizontalCenter
                     TextInput {
-                        id: passInput; width: contentWidth + 10; height: parent.height; anchors.centerIn: parent
+                        id: passInput; width: Math.min(contentWidth + 10, 350 * s); height: parent.height; anchors.centerIn: parent; clip: true
                         verticalAlignment: TextInput.AlignVCenter; horizontalAlignment: TextInput.AlignLeft
                         echoMode: TextInput.Password; passwordCharacter: "✦"; font.family: titleFont.name; font.pixelSize: 32 * s; font.letterSpacing: 15 * s; color: root.fg
                         selectionColor: root.gold; onTextEdited: errText.text = ""
@@ -185,7 +185,7 @@ Item {
                         
                         Rectangle {
                             id: cursorRect; width: 2.2 * s; height: 32 * s; color: root.gold; anchors.verticalCenter: parent.verticalCenter
-                            x: passInput.cursorRectangle.x - (width / 2)
+                            x: Math.max(0, Math.min(passInput.cursorRectangle.x - (width / 2), passInput.width - width))
                             opacity: (passInput.focus && root.interactionMode && (passInput.text.length > 0 || passInput.wasClicked)) ? 1.0 : 0
                             SequentialAnimation {
                                 loops: Animation.Infinite; running: cursorRect.opacity > 0
@@ -240,7 +240,7 @@ Item {
         Item {
             id: sMenu
             anchors.bottom: parent.top; anchors.bottomMargin: 20 * s
-            anchors.left: parent.left; width: 320 * s
+            anchors.left: parent.left; width: 360 * s
             height: root.sessionMenuOpen ? (40 * s * (typeof sessionModel !== "undefined" ? sessionModel.rowCount() : 0)) + 20 : 0; clip: true
             Behavior on height { NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
             
@@ -252,10 +252,10 @@ Item {
                 Repeater {
                     model: typeof sessionModel !== "undefined" ? sessionModel : null
                     delegate: Item {
-                        width: 280 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
+                        width: 345 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
                         Text { text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; opacity: (root.sessionIndex === index || itemHover) ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
                         Text {
-                            text: model.name.toUpperCase(); font.family: titleFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s
+                            text: model.name.toUpperCase(); anchors.right: parent.right; anchors.rightMargin: 12 * s; elide: Text.ElideRight; font.family: titleFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s
                             color: root.fg; opacity: (root.sessionIndex === index || itemHover) ? 1.0 : 0.4
                             anchors.left: parent.left; anchors.leftMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter
                             Behavior on opacity { NumberAnimation { duration: 200 } }
@@ -302,6 +302,7 @@ Item {
     // Action
     function doLogin() {
         if (!root.interactionMode) return
+        if (passInput.text.length === 0) return
         var n = (userHelper.currentItem && userHelper.currentItem.uName !== "") ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(n, passInput.text, root.sessionIndex)
     }
@@ -318,5 +319,4 @@ Item {
     Keys.onReturnPressed: (event) => { if (!root.interactionMode) { startInteraction(); event.accepted = true } }
     Keys.onEnterPressed: (event) => { if (!root.interactionMode) { startInteraction(); event.accepted = true } }
     Keys.onPressed: (event) => { if (!root.interactionMode) { if (event.text.length > 0 && event.text[0].match(/[a-z0-9]/i)) { startInteraction(); event.accepted = true } } }
-    Component.onCompleted: keyboard.numLock = true
 }

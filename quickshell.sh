@@ -99,7 +99,7 @@ if ! command -v fzf &> /dev/null; then
         THEME_NAME="nier-automata"
     fi
 else
-    THEME_NAME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select lockscreen theme")
+    THEME_NAME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select lockscreen theme" || true)
     if [ -z "$THEME_NAME" ]; then
         error "No theme selected. Defaulting to 'nier-automata'."
         THEME_NAME="nier-automata"
@@ -142,7 +142,7 @@ if [ "$THEME_NAME" == "clockwork" ]; then
     case $CW_VARIANT in
         1) CW_SUBDIR="orbital"       ;;
         2) CW_SUBDIR="tape"          ;;
-        3) CW_SUBDIR="neo-brutalism" ;;
+        3) CW_SUBDIR="neo-orbital" ;;
         *) CW_SUBDIR="orbital"; substep "Invalid choice, defaulting to Orbital." ;;
     esac
 
@@ -170,7 +170,7 @@ if [ "$THEME_NAME" == "clockwork" ]; then
         else
             sed -i "s/^enableWindup=.*/enableWindup=true/" "$THEMES_DIR/$THEME_NAME/theme.conf"
         fi
-    elif [ "$CW_SUBDIR" == "neo-brutalism" ]; then
+    elif [ "$CW_SUBDIR" == "neo-orbital" ]; then
         info "Customizing Clockwork / $CW_SUBDIR..."
         echo -ne "${C_MAIN}${C_BOLD} │  ${C_YELLOW}Enable windup animation? (y/n): ${C_RESET}"
         read -rp "" WIND_S
@@ -227,7 +227,6 @@ mkdir -p "$HOME/.config/qylock"
 echo "$THEME_NAME" > "$HOME/.config/qylock/theme"
 substep "Configuration saved to ~/.config/qylock/theme"
 
-sed -i "s|export QS_THEME=.*$|export QS_THEME=\"\${1:-$THEME_NAME}\"|" "$TARGET_DIR/lock.sh"
 success "Theme '$THEME_NAME' set as lockscreen default!"
 
 # Shortcuts Info

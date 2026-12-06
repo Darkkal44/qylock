@@ -12,7 +12,7 @@ Item {
 
     function loadConfig(path) {
         if (!path) {
-            config = { background: "bg.png" };
+            config = {};
             configReady = true;
             return;
         }
@@ -26,15 +26,11 @@ Item {
                     for (var i = 0; i < lines.length; i++) {
                         var line = lines[i].trim();
                         if (line.startsWith("[") || line === "" || line.startsWith("#")) continue;
-                        var parts = line.split("=");
-                        if (parts.length === 2) {
-                            newConfig[parts[0].trim()] = parts[1].trim();
+                        var eq = line.indexOf("=");
+                        if (eq > 0) {
+                            newConfig[line.substring(0, eq).trim()] = line.substring(eq + 1).trim();
                         }
                     }
-                }
-                // Default background fallback
-                if (!newConfig.background) {
-                    newConfig.background = "bg.png";
                 }
                 config = newConfig;
                 configReady = true;
@@ -45,7 +41,7 @@ Item {
             xhr.send();
         } catch (e) {
             console.warn("SddmShim: failed to load theme.conf:", e);
-            config = { background: "bg.png" };
+            config = {};
             configReady = true;
         }
     }
@@ -159,6 +155,11 @@ Item {
         }
     }
 
+    property var keyboard: QtObject {
+        property bool numLock: false
+        property bool capsLock: false
+    }
+
     property var sddm: QtObject {
         signal loginFailed()
         signal loginSucceeded()
@@ -166,10 +167,15 @@ Item {
         function login(user, password, sessionIndex) {
             pam.user = user;
             pam.pendingPassword = password;
-            pam.start();
+            if (!pam.active) {
+                pam.start();
+            } else if (pam.responseRequired) {
+                pam.deliver();
+            }
         }
 
         function reboot() { Quickshell.execDetached(["bash", "-c", "if [ -d /run/systemd/system ]; then systemctl reboot; else loginctl reboot; fi"]); }
+        function suspend() { Quickshell.execDetached(["bash", "-c", "if [ -d /run/systemd/system ]; then systemctl suspend; else loginctl suspend; fi"]); }
         function powerOff() { Quickshell.execDetached(["bash", "-c", "if [ -d /run/systemd/system ]; then systemctl poweroff; else loginctl poweroff; fi"]); }
     }
 
@@ -177,11 +183,16 @@ Item {
         id: pam
         property string pendingPassword: ""
 
-        onResponseRequiredChanged: {
-            if (responseRequired && pendingPassword !== "") {
-                respond(pendingPassword);
+        function deliver() {
+            if (pendingPassword !== "") {
+                var password = pendingPassword;
                 pendingPassword = "";
+                respond(password);
             }
+        }
+
+        onResponseRequiredChanged: {
+            if (responseRequired) deliver();
         }
 
         onCompleted: (result) => {

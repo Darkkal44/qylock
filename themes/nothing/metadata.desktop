@@ -6,6 +6,7 @@ Copyright=(c) 2024
 License=MIT
 Type=sddm-theme
 Version=1.0
+Screenshot=preview.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6

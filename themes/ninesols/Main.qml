@@ -72,7 +72,7 @@ Rectangle {
     ListView { id: userHelper; model: typeof userModel !== "undefined" ? userModel : null; currentIndex: root.userIndex; opacity: 0; width: 1; height: 1; delegate: Item { property string uName: model.realName || model.name || ""; property string uLogin: model.name || "" } }
 
     // Entry animation
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
     NumberAnimation { id: fadeAnim; target: root; property: "ui"; from: 0; to: 1; duration: 1500; easing.type: Easing.OutCubic }
 
     // Backdrop image
@@ -160,9 +160,9 @@ Rectangle {
                 Text { text: (pwd.text.length === 0 && !root.isPwdActive) ? "Enter Password" : ""; color: root.isPwdActive ? root.goldActive : root.goldDim; font.family: mainFont.name; font.pixelSize: 18 * s; Behavior on color { ColorAnimation { duration: 200 } } }
             }
             TextInput {
-                id: pwd; anchors.fill: parent
-                leftPadding: root.isPwdActive ? 24 * s : 48 * s
-                Behavior on leftPadding { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                id: pwd; anchors.fill: parent; clip: true
+                anchors.leftMargin: root.isPwdActive ? 24 * s : 48 * s
+                Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
                 color: root.goldActive; font.family: mainFont.name; font.pixelSize: 18 * s
                 echoMode: TextInput.Password; passwordCharacter: "•"; cursorVisible: false; focus: false
@@ -188,7 +188,7 @@ Rectangle {
                     width: 1.5 * s; height: 16 * s
                     color: root.goldActive
                     anchors.verticalCenter: parent.verticalCenter
-                    x: pwd.cursorRectangle.x
+                    x: Math.min(pwd.cursorRectangle.x, pwd.width - width)
                     visible: pwd.focus && pwd.text.length > 0
 
                     SequentialAnimation {
@@ -336,6 +336,15 @@ Rectangle {
     }
 
     // Keyboard capture
+    Keys.onPressed: (event) => {
+        var code = event.text.length > 0 ? event.text.charCodeAt(0) : 0
+        if (!pwd.activeFocus && code >= 32 && code !== 127) {
+            pwd.forceActiveFocus()
+            pwd.insert(pwd.cursorPosition, event.text)
+            err.text = ""
+            event.accepted = true
+        }
+    }
     Keys.onUpPressed: root.decrementMenu()
     Keys.onDownPressed: root.incrementMenu()
     Keys.onReturnPressed: root.activateMenu()
@@ -431,7 +440,8 @@ Rectangle {
     }
 
     // Login procedure
-    function doLogin() { 
+    function doLogin() {
+        if (pwd.text.length === 0) { pwd.forceActiveFocus(); return }
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : ""); 
         if (typeof sddm !== "undefined") sddm.login(u, pwd.text, root.sessionIndex) 
     }

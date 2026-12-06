@@ -35,6 +35,7 @@ Rectangle {
     readonly property color cBtnText: isDark ? "#1f2a29" : cInk
 
     function doLogin() {
+        if (pwd.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "");
         if (typeof sddm !== "undefined")
             sddm.login(u, pwd.text, root.sessionIndex);
@@ -44,7 +45,7 @@ Rectangle {
     width: Screen.width
     height: Screen.height
     color: isDark ? "#1b2423" : "#6eb3ac"
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
 
     FolderListModel {
         id: fontFolder
@@ -278,6 +279,7 @@ Rectangle {
 
                 Text {
                     id: userNameText
+                    width: Math.min(implicitWidth, parent.parent.width - 13 * s); elide: Text.ElideRight
 
                     text: ((userHelper.currentItem && userHelper.currentItem.uName) ? userHelper.currentItem.uName : (userModel.lastUser || "user")).toUpperCase()
                     color: userArea.containsMouse ? root.cPink : root.cInk
@@ -629,11 +631,12 @@ Rectangle {
                     id: sessBtn
 
                     visible: !root.isQuickshell
-                    width: sessLabel.implicitWidth + 10 * s
+                    width: sessLabel.width + 10 * s
                     height: 32 * s
 
                     Text {
                         id: sessLabel
+                        width: Math.min(implicitWidth, 150 * s); elide: Text.ElideRight
 
                         anchors.centerIn: parent
                         text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "session").toLowerCase()

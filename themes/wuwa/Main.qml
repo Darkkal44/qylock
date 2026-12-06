@@ -57,7 +57,7 @@ Rectangle {
     // Visuals
     Item {
         id: bgContainer; anchors.fill: parent; clip: true
-        MediaPlayer { id: bgVideoPlayer; source: "bg.mp4"; loops: MediaPlayer.Infinite; autoPlay: true; videoOutput: bgVideoOutput }
+        MediaPlayer { id: bgVideoPlayer; source: config.background || "bg.mp4"; loops: MediaPlayer.Infinite; autoPlay: true; videoOutput: bgVideoOutput }
         VideoOutput { id: bgVideoOutput; anchors.fill: parent; fillMode: VideoOutput.PreserveAspectCrop }
 
         Rectangle {
@@ -104,7 +104,7 @@ Rectangle {
     // Interface
     Item {
         id: mainUI; anchors.fill: parent; opacity: root.uiOpacity
-        Component.onCompleted: NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
+        NumberAnimation { running: true; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1400; easing.type: Easing.OutCubic }
 
         Image {
             source: "logo.png"; width: 200 * s; fillMode: Image.PreserveAspectFit; anchors.left: parent.left; anchors.leftMargin: 44 * s; anchors.top: parent.top; anchors.topMargin: 32 * s; opacity: 0.92
@@ -126,6 +126,7 @@ Rectangle {
                     Rectangle { width: 8 * s; height: 8 * s; rotation: 45; color: root.wCyan; anchors.verticalCenter: parent.verticalCenter; SequentialAnimation on rotation { loops: Animation.Infinite; NumberAnimation { from: 45; to: 90;  duration: 4000 } NumberAnimation { from: 90; to: 45;  duration: 4000 } } }
                     Text {
                         id: userNameText
+                        width: Math.min(implicitWidth, 230 * s); elide: Text.ElideRight
                         text: {
                             var n = ""
                             if (typeof userModel !== "undefined") { n = userModel.data(userModel.index(root.userIndex, 0), Qt.UserRole + 1) || userModel.lastUser || "User" }
@@ -151,9 +152,9 @@ Rectangle {
                     id: passIn; anchors.fill: parent; anchors.leftMargin: 16 * s; anchors.rightMargin: 16 * s; font.family: mainFont.name; font.pixelSize: 15 * s; font.letterSpacing: 5 * s; color: root.wWhite; echoMode: TextInput.Password; passwordCharacter: "*"; horizontalAlignment: TextInput.AlignLeft; verticalAlignment: TextInput.AlignVCenter
                     onTextEdited: { errText.text = ""; jitterAnim.restart() }
                     property bool wasClicked: false; cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
-                    selectionColor: root.wCyan; onAccepted: doLogin()
+                    selectionColor: root.wCyan; clip: true; onAccepted: doLogin()
                     Text { text: "Enter password..."; font.family: mainFont.name; font.pixelSize: 13 * s; font.letterSpacing: 1 * s; color: "#77ffffff"; anchors.verticalCenter: parent.verticalCenter; opacity: passIn.text.length === 0 ? 1.0 : 0 }
-                    Rectangle { id: customCursor; width: 2 * s; height: 20 * s; color: root.wCyan; anchors.verticalCenter: parent.verticalCenter; x: passIn.cursorRectangle.x; visible: passIn.focus && (passIn.text.length > 0 || passIn.wasClicked); SequentialAnimation { loops: Animation.Infinite; running: customCursor.visible; NumberAnimation { target: customCursor; property: "opacity"; from: 1; to: 0.05; duration: 450 } NumberAnimation { target: customCursor; property: "opacity"; from: 0.05; to: 1; duration: 450 } } }
+                    Rectangle { id: customCursor; width: 2 * s; height: 20 * s; color: root.wCyan; anchors.verticalCenter: parent.verticalCenter; x: Math.min(passIn.cursorRectangle.x, passIn.width - width); visible: passIn.focus && (passIn.text.length > 0 || passIn.wasClicked); SequentialAnimation { loops: Animation.Infinite; running: customCursor.visible; NumberAnimation { target: customCursor; property: "opacity"; from: 1; to: 0.05; duration: 450 } NumberAnimation { target: customCursor; property: "opacity"; from: 0.05; to: 1; duration: 450 } } }
                     MouseArea { anchors.fill: parent; onClicked: { passIn.forceActiveFocus(); passIn.wasClicked = true } }
                 }
             }
@@ -166,7 +167,7 @@ Rectangle {
                 Row {
                     anchors.left: parent.left; anchors.leftMargin: 12 * s; anchors.verticalCenter: parent.verticalCenter; spacing: 8 * s
                     Rectangle { width: 6 * s; height: 6 * s; radius: 3 * s; color: root.wCyan; anchors.verticalCenter: parent.verticalCenter }
-                    Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "Select Session"; font.family: mainFont.name; font.pixelSize: 12 * s; color: root.wSilver }
+                    Text { text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Select Session") : "Select Session"; width: Math.min(implicitWidth, 250 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 12 * s; color: root.wSilver }
                 }
                 MouseArea { id: sesMouse; anchors.fill: parent; hoverEnabled: true; onClicked: root.sessionPopupOpen = !root.sessionPopupOpen }
             }
@@ -253,7 +254,7 @@ Rectangle {
                                 Row {
                                     anchors.left: parent.left; anchors.leftMargin: 16 * s; anchors.verticalCenter: parent.verticalCenter; spacing: 10 * s
                                     Rectangle { width: 5 * s; height: 5 * s; rotation: 45; color: (index === root.sessionIndex) ? root.wCyan : root.wGhost; anchors.verticalCenter: parent.verticalCenter }
-                                    Text { text: model.name; font.family: mainFont.name; font.pixelSize: 13 * s; font.letterSpacing: 0.8 * s; color: (index === root.sessionIndex) ? root.wWhite : root.wSilver }
+                                    Text { text: model.name; width: Math.min(implicitWidth, parent.parent.width - 48 * s); elide: Text.ElideRight; font.family: mainFont.name; font.pixelSize: 13 * s; font.letterSpacing: 0.8 * s; color: (index === root.sessionIndex) ? root.wWhite : root.wSilver }
                                 }
                                 MouseArea { id: dMouse; anchors.fill: parent; hoverEnabled: true; onClicked: { root.sessionIndex = index; root.sessionPopupOpen = false } }
                             }
@@ -274,6 +275,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (passIn.text.length === 0) return
         var uname = ""
         if (typeof userModel !== "undefined") { uname = userModel.data(userModel.index(root.userIndex, 0), Qt.UserRole + 1) || userModel.lastUser || "User" }
         if (typeof sddm !== "undefined") sddm.login(uname, passIn.text, root.sessionIndex)
@@ -292,5 +294,4 @@ Rectangle {
     }
 
     Timer { interval: 300; running: true; onTriggered: passIn.forceActiveFocus() }
-    Component.onCompleted: keyboard.numLock = true
 }

@@ -37,7 +37,7 @@ Rectangle {
 
     Timer { interval: 300; running: true; onTriggered: pwd.forceActiveFocus() }
 
-    Component.onCompleted: { entryAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { entryAnim.start() }
     ParallelAnimation {
         id: entryAnim
         NumberAnimation { target: root; property: "ui"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutCubic }
@@ -201,7 +201,7 @@ Rectangle {
 
                 Rectangle { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; width: trainerLabel.implicitWidth + 14 * s; height: 18 * s; radius: 3 * s; color: root.emerald; opacity: 0.3 }
                 Text { id: trainerLabel; text: "TRAINER"; anchors.left: parent.left; anchors.leftMargin: 7 * s; anchors.verticalCenter: parent.verticalCenter; color: root.inkMid; font.family: pf.name; font.pixelSize: 8 * s; font.letterSpacing: 1 * s }
-                Text { id: un; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: ((userHelper.currentItem && userHelper.currentItem.uName) ? userHelper.currentItem.uName : (userModel.lastUser || "Trainer")).toUpperCase(); color: root.inkDark; font.family: pf.name; font.pixelSize: 14 * s; font.letterSpacing: 1 * s }
+                Text { id: un; width: Math.min(implicitWidth, parent.width - trainerLabel.width - 24 * s); elide: Text.ElideRight; anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: ((userHelper.currentItem && userHelper.currentItem.uName) ? userHelper.currentItem.uName : (userModel.lastUser || "Trainer")).toUpperCase(); color: root.inkDark; font.family: pf.name; font.pixelSize: 14 * s; font.letterSpacing: 1 * s }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { if (typeof userModel !== "undefined" && userModel.rowCount() > 0) root.userIndex = (root.userIndex + 1) % userModel.rowCount() } }
                 Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1 * s; color: root.emerald; opacity: 0.4 }
             }
@@ -281,7 +281,7 @@ Rectangle {
         id: sessionWidget
         anchors.bottom: parent.bottom; anchors.left: parent.left
         anchors.bottomMargin: (24 + 18 * root.ui) * s; anchors.leftMargin: 44 * s
-        width: 240 * s
+        width: 300 * s
         height: sessionPill.height + sessionDropdown.height
         opacity: root.ui
         visible: !root.isQuickshell
@@ -324,6 +324,7 @@ Rectangle {
 
                         Text {
                             text: model.name.toUpperCase()
+                            anchors.right: parent.right; anchors.rightMargin: 6 * s; elide: Text.ElideRight
                             font.family: pf.name; font.pixelSize: 9 * s
                             font.letterSpacing: (isActive || hovered) ? 2 * s : 1 * s
                             color: isActive ? root.inkDark : root.inkMid
@@ -364,6 +365,7 @@ Rectangle {
 
                 Text {
                     id: sessionText
+                    width: Math.min(implicitWidth, parent.parent.width - sessLabel.width - 60 * s); elide: Text.ElideRight
                     text: (sessionHelper.currentItem && sessionHelper.currentItem.sName ? sessionHelper.currentItem.sName : "Default").toUpperCase()
                     color: (root.sessionMenuOpen || sessMa.containsMouse) ? root.emeraldDark : root.inkDark
                     font.family: pf.name; font.pixelSize: 11 * s
@@ -393,6 +395,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (pwd.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin)
                 ? userHelper.currentItem.uLogin
                 : (typeof userModel !== "undefined" ? userModel.lastUser : "")

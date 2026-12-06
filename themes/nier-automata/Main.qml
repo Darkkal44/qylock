@@ -61,7 +61,6 @@ Rectangle {
 
     // Auto-focus fix for Quickshell (Loader does not propagate focus: true)
     Timer { interval: 300; running: true; onTriggered: pwInput.forceActiveFocus() }
-    Component.onCompleted: keyboard.numLock = true
 
     Timer {
         interval: 1000; running: true; repeat: true
@@ -74,7 +73,7 @@ Rectangle {
     ListView {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null; currentIndex: root.sessionIndex
-        visible: false; width: 0; height: 0
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -82,7 +81,7 @@ Rectangle {
         anchors.fill: parent; color: root.nierBg
 
         Image {
-            anchors.fill: parent; source: config.background; fillMode: Image.PreserveAspectCrop
+            anchors.fill: parent; source: config.background || "bg.png"; fillMode: Image.PreserveAspectCrop
             asynchronous: true; opacity: 0.92
         }
 
@@ -376,7 +375,8 @@ Rectangle {
         anchors.right:  parent.right
         opacity: root.uiOpacity
 
-        Component.onCompleted: SequentialAnimation {
+        SequentialAnimation {
+            running: true
             PauseAnimation  { duration: 400 }
             ParallelAnimation {
                 NumberAnimation { target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutExpo }
@@ -494,6 +494,7 @@ Rectangle {
                                 color: rowItem.sel || rowItem.hovered ? root.nierAccent : root.nierText
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.left: parent.left; anchors.leftMargin: 36 * s
+                                anchors.right: parent.right; anchors.rightMargin: 8 * s; elide: Text.ElideRight
                                 Behavior on color { ColorAnimation { duration: 150 } }
                             }
 
@@ -802,7 +803,8 @@ Rectangle {
                                     anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.leftMargin: 12 * s; 
                                     font.family: root.fontName; font.pixelSize: 11 * s; font.letterSpacing: 1.0; 
                                     color: (sBtnMa.containsMouse || parent.parent.parent.sessionMenuOpen) ? root.nierAccent : "#b0ac94"; 
-                                    text: "◆ Session: " + ((sessionModel && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? sessionHelper.currentItem.sName : "—") 
+                                    anchors.right: parent.right; anchors.rightMargin: 30 * s; elide: Text.ElideRight
+                                    text: "◆ Session: " + ((sessionModel && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0) ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "—") : "—") 
                                 }
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter; anchors.right: parent.right; anchors.rightMargin: 12 * s
@@ -839,6 +841,7 @@ Rectangle {
                                     Text {
                                         anchors.centerIn: parent
                                         text: model.name.toUpperCase()
+                                        width: parent.width - 16 * s; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight
                                         font.family: root.fontName; font.pixelSize: 10 * s; font.letterSpacing: 1.5
                                         color: sItemMa.containsMouse || root.sessionIndex === index ? root.nierAccent : root.nierTextMid
                                     }
@@ -1079,6 +1082,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (pwInput.text.length === 0) return
         var uname = ""
         if (typeof userModel !== "undefined") {
             uname = userList.model.data(

@@ -49,7 +49,7 @@ Rectangle {
         id: sessionHelper
         model: typeof sessionModel !== "undefined" ? sessionModel : null
         currentIndex: root.sessionIndex
-        visible: false; width: 0 * s; height: 0 * s
+        opacity: 0; width: 100; height: 100; z: -100
         delegate: Item { property string sName: model.name || "" }
     }
 
@@ -67,7 +67,6 @@ Rectangle {
     // Boot
     Component.onCompleted: {
         fadeAnim.start()
-        keyboard.numLock = true
         if (userHelper.currentItem && userHelper.currentItem.uName) {
             root.displayUserName = userHelper.currentItem.uName
         } else if (typeof userModel !== "undefined" && userModel.lastUser) {
@@ -520,7 +519,7 @@ Rectangle {
                 Text {
                     id: sessionLabel
                     text: (typeof sessionModel !== "undefined" && sessionModel.count > root.sessionIndex && root.sessionIndex >= 0)
-                          ? sessionHelper.currentItem.sName : "Session"
+                          ? (sessionHelper.currentItem ? sessionHelper.currentItem.sName : "Session") : "Session"
                     color: "white"; opacity: 0.6
                     font.family: orbitron.name; font.pixelSize: 11 * s; font.letterSpacing: 1 * s
                     anchors.verticalCenter: parent.verticalCenter
@@ -603,6 +602,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (passwordField.text.length === 0) return
         var uname = (userHelper.currentItem && userHelper.currentItem.uLogin)
                     ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(uname, passwordField.text, root.sessionIndex)

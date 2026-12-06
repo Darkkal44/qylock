@@ -68,7 +68,7 @@ Rectangle {
     Rectangle { anchors.fill: parent; color: "#000000"; z: -1000 }
     
     MediaPlayer { 
-        id: player; source: "bg.mp4"; videoOutput: bgVideo; loops: MediaPlayer.Infinite
+        id: player; source: config.background || "bg.mp4"; autoPlay: true; videoOutput: bgVideo; loops: MediaPlayer.Infinite
         Component.onCompleted: player.play()
     }
     
@@ -196,7 +196,7 @@ Rectangle {
             
             TextInput {
                 id: passInput; anchors.fill: parent; verticalAlignment: TextInput.AlignVCenter; horizontalAlignment: TextInput.AlignRight
-                echoMode: TextInput.Password; passwordCharacter: "✦"; inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase; font.family: serifFont.name; font.pixelSize: 22 * s; font.letterSpacing: 10 * s; color: root.fg; focus: true
+                echoMode: TextInput.Password; passwordCharacter: "✦"; inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase; font.family: serifFont.name; font.pixelSize: 22 * s; font.letterSpacing: 10 * s; color: root.fg; focus: true; clip: true
                 property bool wasClicked: false; cursorVisible: false; cursorDelegate: Item { width: 0; height: 0 }
                 selectionColor: root.gold; rightPadding: passInput.text.length > 0 ? 50 * s : 0
                 onTextEdited: errText.text = ""
@@ -214,7 +214,7 @@ Rectangle {
                 
                 Rectangle {
                     id: customCursor; width: 2 * s; height: 24 * s; color: root.gold; anchors.verticalCenter: parent.verticalCenter
-                    x: passInput.cursorRectangle.x; visible: passInput.focus && (passInput.text.length > 0 || passInput.wasClicked)
+                    x: Math.min(passInput.cursorRectangle.x, passInput.width - width); visible: passInput.focus && (passInput.text.length > 0 || passInput.wasClicked)
                     SequentialAnimation {
                         loops: Animation.Infinite; running: customCursor.visible
                         NumberAnimation { target: customCursor; property: "opacity"; from: 1; to: 0.05; duration: 450 }
@@ -267,10 +267,10 @@ Rectangle {
                     Repeater {
                         model: typeof sessionModel !== "undefined" ? sessionModel : null
                         delegate: Item {
-                            width: 250 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
+                            width: 305 * s; height: 32 * s; property bool itemHover: mMa.containsMouse
                             Text { text: "✦"; font.pixelSize: 12 * s; color: root.gold; anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
                             Text {
-                                text: model.name.toUpperCase(); font.family: serifFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s; color: root.fg; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0.4
+                                text: model.name.toUpperCase(); anchors.right: parent.right; elide: Text.ElideRight; font.family: serifFont.name; font.pixelSize: 14 * s; font.letterSpacing: 2 * s; color: root.fg; opacity: (root.sessionIndex === index || mMa.containsMouse) ? 1.0 : 0.4
                                 anchors.left: parent.left; anchors.leftMargin: 25 * s; anchors.verticalCenter: parent.verticalCenter; Behavior on opacity { NumberAnimation { duration: 200 } }
                             }
                             MouseArea { id: mMa; anchors.fill: parent; hoverEnabled: true; onClicked: { root.sessionIndex = index; root.sessionMenuOpen = false } }
@@ -300,6 +300,7 @@ Rectangle {
 
     // Action
     function doLogin() {
+        if (passInput.text.length === 0) return
         var n = ""
         if (userHelper.currentItem && userHelper.currentItem.uName !== "") { n = userHelper.currentItem.uLogin }
         else if (typeof userModel !== "undefined") { n = userModel.lastUser }
@@ -312,5 +313,4 @@ Rectangle {
     }
 
     Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
-    Component.onCompleted: keyboard.numLock = true
 }

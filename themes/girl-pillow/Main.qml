@@ -40,7 +40,7 @@ Rectangle {
 
     // Logic
     Timer { interval: 300; running: true; onTriggered: pwd.forceActiveFocus() }
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
     NumberAnimation { id: fadeAnim; target: root; property: "ui"; from: 0; to: 1; duration: 1500; easing.type: Easing.OutCubic }
 
     // Background
@@ -181,6 +181,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (pwd.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "")
         if (typeof sddm !== "undefined") sddm.login(u, pwd.text, root.sessionIndex)
     }

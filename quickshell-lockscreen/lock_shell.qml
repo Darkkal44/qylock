@@ -15,10 +15,14 @@ ShellRoot {
     readonly property var config: sddmShim.config
     readonly property var userModel: sddmShim.userModel
     readonly property var sessionModel: sddmShim.sessionModel
+    readonly property var keyboard: sddmShim.keyboard
     readonly property bool isWayland: Quickshell.env("XDG_SESSION_TYPE") === "wayland"
     property bool authenticated: false
     property bool sessionLocked: true
     property bool isTesting: Quickshell.env("QS_TESTING") === "1"
+    readonly property string exitOverlay: isWayland ? (sddmShim.config.exitOverlay || "") : ""
+    property bool exiting: false
+    signal playExit()
 
     SddmShim {
         id: sddmShim
@@ -31,15 +35,24 @@ ShellRoot {
             shellRoot.authenticated = true
 
             // Hyprland session lock fix
-            if (Quickshell.env("XDG_CURRENT_DESKTOP") === "Hyprland" || Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") !== "") {
+            if (Quickshell.env("XDG_CURRENT_DESKTOP") === "Hyprland" || !!Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")) {
                 Quickshell.execDetached(["hyprctl", "keyword", "misc:allow_session_lock_restore", "1"]);
             }
             Quickshell.execDetached(["loginctl", "unlock-session"]);
 
             // Dynamic exit delay
+            if (shellRoot.exitOverlay !== "") {
+                shellRoot.exiting = true;
+                unlockTimer.start();
+                quitTimer.interval = 4000;
+                quitTimer.start();
+                return;
+            }
             let delay = 100;
             if (activeTheme.includes("clockwork") && sddmShim.config.enableWindup === "true") {
                 delay = 500;
+            } else if (activeTheme.includes("bioshock-infinite")) {
+                delay = 900;
             }
             quitTimer.interval = delay;
             quitTimer.start()
@@ -52,6 +65,44 @@ ShellRoot {
         onTriggered: {
             shellRoot.sessionLocked = false
             Qt.quit()
+        }
+    }
+
+    Timer {
+        id: unlockTimer
+        interval: 520
+        onTriggered: {
+            shellRoot.sessionLocked = false
+            shellRoot.playExit()
+        }
+    }
+
+    Variants {
+        model: shellRoot.exiting ? Quickshell.screens : []
+        delegate: PanelWindow {
+            required property var modelData
+            screen: modelData
+            anchors { top: true; bottom: true; left: true; right: true }
+            exclusionMode: ExclusionMode.Ignore
+            color: "transparent"
+            mask: Region {}
+            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+            Loader {
+                id: exitLoader
+                anchors.fill: parent
+                source: "file://" + shellRoot.themePath + "/" + shellRoot.exitOverlay
+                onStatusChanged: if (status === Loader.Error) Qt.quit()
+            }
+            Connections {
+                target: shellRoot
+                function onPlayExit() { if (exitLoader.item) exitLoader.item.start() }
+            }
+            Connections {
+                target: exitLoader.item
+                function onFinished() { Qt.quit() }
+            }
         }
     }
 

@@ -221,7 +221,6 @@ Rectangle {
     property real uiOpacity: 0
     Component.onCompleted: {
         fadeIn.start()
-        keyboard.numLock = true
     }
     NumberAnimation {
         id: fadeIn; target: root; property: "uiOpacity"
@@ -642,6 +641,7 @@ Rectangle {
                     font.family: mainFont.name; font.pixelSize: 18 * s; font.weight: Font.Bold
                     echoMode: TextInput.Password
                     focus: true; Keys.onReturnPressed: if (text.length > 0) doAction()
+                    Keys.onEnterPressed: if (text.length > 0) doAction()
 
                     // Placeholder
                     Text {
@@ -1406,8 +1406,8 @@ Rectangle {
     SequentialAnimation {
         id: gameShake
         property real intensity: 5*s
-        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: -intensity; to: intensity; duration: 30 }
-        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: intensity; to: -intensity; duration: 30 }
+        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: -gameShake.intensity; to: gameShake.intensity; duration: 30 }
+        NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; from: gameShake.intensity; to: -gameShake.intensity; duration: 30 }
         NumberAnimation { target: gameArea; property: "anchors.horizontalCenterOffset"; to: 0; duration: 30 }
     }
 
@@ -1766,6 +1766,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (passField.text.length === 0) return
         errorMsg.text = ""
         root.loginPending = true
         var uname = (userHelper.currentItem && userHelper.currentItem.uLogin)

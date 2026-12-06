@@ -9,6 +9,8 @@ THEMES_DIR="$SCRIPT_DIR/themes"
 SYSTEM_THEMES_DIR="/usr/share/sddm/themes"
 SDDM_CONF_DIR="/etc/sddm.conf.d"
 SDDM_CONF="$SDDM_CONF_DIR/theme.conf"
+SDDM_MAIN_CONF="/etc/sddm.conf"
+SDDM_VENDOR_DIR="/usr/lib/sddm/sddm.conf.d"
 
 # Reset Colors
 trap 'echo -ne "\033[0m"' EXIT
@@ -77,11 +79,9 @@ read -rp "" QT_CHOICE
 
 if [ "$QT_CHOICE" == "2" ]; then
     info "Preparing Qt5 legacy environment..."
-    if [ ! -d "$SCRIPT_DIR/themes-qt5" ]; then
-        substep "Generating legacy themes (one-time process)..."
-        chmod +x "$SCRIPT_DIR/qt5.sh"
-        "$SCRIPT_DIR/qt5.sh" > /dev/null
-    fi
+    substep "Generating legacy themes..."
+    chmod +x "$SCRIPT_DIR/qt5.sh"
+    "$SCRIPT_DIR/qt5.sh" > /dev/null
     THEMES_DIR="$SCRIPT_DIR/themes-qt5"
     success "Switched to Qt5 themes"
 else
@@ -113,7 +113,7 @@ if ! command -v fzf &> /dev/null; then
         exit 1
     fi
 else
-    SELECTED_THEME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select")
+    SELECTED_THEME=$(ls -1 "$THEMES_DIR" | fzf --prompt="Select theme: " --height=15 --reverse --border --header="Use arrow keys/Enter to select" || true)
 fi
 
 # Terraria Sub
@@ -215,7 +215,7 @@ if [ "$SELECTED_THEME" == "clockwork" ]; then
     case $CW_VARIANT in
         1) CW_SUBDIR="orbital"       ;;
         2) CW_SUBDIR="tape"          ;;
-        3) CW_SUBDIR="neo-brutalism" ;;
+        3) CW_SUBDIR="neo-orbital" ;;
         *) CW_SUBDIR="orbital"; substep "Invalid choice, defaulting to Orbital." ;;
     esac
 
@@ -250,7 +250,7 @@ if [ "$SELECTED_THEME" == "clockwork" ]; then
             sed -i "s/^enableWindup=.*/enableWindup=true/" "$THEMES_DIR/$SELECTED_THEME/theme.conf"
             substep "Windup animation enabled."
         fi
-    elif [ "$CW_SUBDIR" == "neo-brutalism" ]; then
+    elif [ "$CW_SUBDIR" == "neo-orbital" ]; then
         info "Customizing Clockwork / $CW_SUBDIR..."
         substep "Enable windup animation on login? (y/n):"
         echo -ne "${C_MAIN}${C_BOLD} ╰─ ${C_YELLOW}Choice: ${C_RESET}"
@@ -313,7 +313,7 @@ INSTALL_NAME="${INSTALL_NAME:-$SELECTED_THEME}"
 substep "Selected: ${C_ACCENT}${SELECTED_THEME}${C_RESET}"
 
 # Font Check
-FONT_COUNT=$(ls -1 "$THEMES_DIR/$SELECTED_THEME/font" 2>/dev/null | grep -E "\.(ttf|otf)$" | wc -l)
+FONT_COUNT=$({ ls -1 "$THEMES_DIR/$SELECTED_THEME/font" 2>/dev/null || true; } | { grep -E "\.(ttf|otf)$" || test $? = 1; } | wc -l)
 if [ "$FONT_COUNT" -eq 0 ]; then
     echo -e "${C_YELLOW}${C_BOLD} ╭─   MISSING FONT DETECTED${C_RESET}"
     echo -e "${C_YELLOW}${C_BOLD} │${C_RESET}  ${C_DIM}This theme looks better with its specific font!${C_RESET}"
@@ -354,6 +354,41 @@ else
         else
             echo -e "\n[Theme]\nCurrent=$INSTALL_NAME" | sudo tee -a "$SDDM_CONF" > /dev/null
         fi
+    fi
+fi
+
+THEME_LINE='^[[:space:]]*Current[[:space:]]*='
+if [ -f "$SDDM_MAIN_CONF" ] && sed -n '/^\[Theme\]/,/^\[/p' "$SDDM_MAIN_CONF" | grep "$THEME_LINE" > /dev/null; then
+    substep "Updating the theme set in $SDDM_MAIN_CONF..."
+    sudo sed -i "/^\[Theme\]/,/^\[/ s|$THEME_LINE.*|Current=$INSTALL_NAME|" "$SDDM_MAIN_CONF"
+fi
+
+IM_LINE='^[[:space:]]*InputMethod[[:space:]]*='
+IM_VALUE="qtvirtualkeyboard"
+IM_SOURCE=""
+for conf in "$SDDM_VENDOR_DIR"/* "$SDDM_CONF_DIR"/* "$SDDM_MAIN_CONF"; do
+    [ -f "$conf" ] || continue
+    line=$(sed -n '/^\[General\]/,/^\[/p' "$conf" 2>/dev/null | grep -E "$IM_LINE" | tail -n 1) || continue
+    IM_VALUE=$(echo "${line#*=}" | tr -d '[:space:]')
+    IM_SOURCE="$conf"
+done
+
+if [[ "$IM_VALUE" == *virtualkeyboard* ]]; then
+    info "SDDM's virtual keyboard is enabled"
+    substep "It can pop up over the theme on its own."
+    substep "Keep it if you need it for a touchscreen or accessibility."
+    echo -ne "${C_MAIN}${C_BOLD} ╰─ ${C_YELLOW}Turn it off? (y/N): ${C_RESET}"
+    read -rp "" KEYBOARD_OPT || KEYBOARD_OPT=""
+    if [[ "$KEYBOARD_OPT" =~ ^[Yy]$ ]]; then
+        if [[ -n "$IM_SOURCE" && "$IM_SOURCE" != "$SDDM_VENDOR_DIR"/* ]]; then
+            sudo sed -i "/^\[General\]/,/^\[/ s|$IM_LINE.*|InputMethod=|" "$IM_SOURCE"
+            substep "Disabled in $IM_SOURCE"
+        else
+            echo -e "\n[General]\nInputMethod=" | sudo tee -a "$SDDM_CONF_DIR/virtualkeyboard.conf" > /dev/null
+            substep "Disabled in $SDDM_CONF_DIR/virtualkeyboard.conf"
+        fi
+    else
+        substep "Virtual keyboard left as it is."
     fi
 fi
 

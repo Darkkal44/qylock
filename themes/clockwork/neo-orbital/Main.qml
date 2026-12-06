@@ -74,7 +74,7 @@ Rectangle {
 
     // Logic
     Timer { interval: 300; running: true; onTriggered: passInput.forceActiveFocus() }
-    Component.onCompleted: { fadeAnim.start(); keyboard.numLock = true }
+    Component.onCompleted: { fadeAnim.start() }
     NumberAnimation { id: fadeAnim; target: root; property: "uiOpacity"; from: 0; to: 1; duration: 1200; easing.type: Easing.OutCubic }
 
     // Background Image
@@ -452,6 +452,7 @@ Rectangle {
                                 cursorDelegate: Item { width: 0; height: 0 }
 
                                 Keys.onReturnPressed: doLogin()
+                                Keys.onEnterPressed: doLogin()
                             }
 
                             // Placeholder
@@ -573,6 +574,7 @@ Rectangle {
     }
 
     function doLogin() {
+        if (passInput.text.length === 0) return
         var u = (userHelper.currentItem && userHelper.currentItem.uLogin) ? userHelper.currentItem.uLogin : (typeof userModel !== "undefined" ? userModel.lastUser : "");
         if (typeof sddm !== "undefined") sddm.login(u, passInput.text, root.sessionIndex);
     }

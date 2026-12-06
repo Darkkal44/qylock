@@ -3,6 +3,7 @@ Name=pixel-dusk-city
 Description=pixel-dusk-city Qylock Theme
 Author=Darkkal44
 Type=sddm-theme
+Screenshot=preview.jpg
 MainScript=Main.qml
 ConfigFile=theme.conf
 QtVersion=6
