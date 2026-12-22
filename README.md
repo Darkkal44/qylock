@@ -560,3 +560,25 @@ Huge thanks to all the amazing artists for these wallpapers and fonts! Here's wh
     <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi">
   </a>
 </div>
+
+
+---
+
+## Windows 11 companion
+
+The `windows11-port` branch adds a native Windows 11 app with a WPF theme library and a Qt 6.8 live-preview host. It loads the original QML theme scenes and their bundled assets, rather than redrawing their visual designs. See [Windows build and compatibility notes](windows/README.md).
+
+- Browse all 44 upstream theme entries and inspect their original preview images.
+- Launch the original `Main.qml` in a read-only full-screen Qt Quick preview, with source animations and supported local video/image/font assets.
+- Lock Windows using the native workstation lock API or open Windows Lock Screen Settings.
+- Build a self-contained portable ZIP and per-user installer.
+
+**Security/platform boundary:** the live QML host is a desktop preview, not a replacement for the protected Windows sign-in desktop. Its input is disabled, the compatibility SDDM facade does not authenticate or retain credentials, and power/session commands are no-ops. Windows Hello, PIN, password and configured security keys remain controlled by Windows. Live preview compatibility is subject to the Qt modules each theme uses; physical Windows 11 visual testing remains outstanding.
+
+To build on Windows 11 with .NET 8, Visual Studio 2022 C++ tools, CMake, Inno Setup 6 and the Qt 6.8 MSVC kit:
+
+```powershell
+./scripts/build-windows.ps1
+```
+
+The Windows implementation is developed in the `windows11-port` branch; the Linux SDDM, Quickshell and NixOS implementations remain intact.

@@ -1,0 +1,40 @@
+name: Windows installer release
+on:
+  push:
+    branches:
+      - windows11-port
+permissions:
+  contents: write
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install Qt 6.8 MSVC kit
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.8.3
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia qt5compat qtshadertools
+      - name: Install CMake and Inno Setup
+        shell: pwsh
+        run: choco install cmake innosetup --no-progress -y
+      - name: Build Windows installer and portable package
+        shell: pwsh
+        run: ./scripts/build-windows.ps1
+      - name: Publish installer and portable ZIP to public GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: qylock-windows-v1.0.0
+          target_commitish: windows11-port
+          name: Qylock Windows 1.0.0
+          generate_release_notes: true
+          files: |
+            artifacts/Qylock-Windows-Setup.exe
+            artifacts/Qylock-Windows-win-x64-portable.zip
+            artifacts/SHA256SUMS.txt

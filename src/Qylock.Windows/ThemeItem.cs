@@ -1,0 +1,1 @@
+namespace Qylock.Windows; public sealed class ThemeItem { public required string Id {get;init;} public required string Name {get;init;} public required string Description {get;init;} public required string Author {get;init;} public required string DirectoryPath {get;init;} public required string PreviewPath {get;init;} }

@@ -1,0 +1,3 @@
+module SddmComponents
+TextConstants 2.0 TextConstants.qml
+LayoutMirroring 2.0 LayoutMirroring.qml
