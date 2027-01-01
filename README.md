@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <a href="#sddm-setup"><img src="https://img.shields.io/badge/SDDM-black?style=for-the-badge&color=7aa2f7&labelColor=1a1b26&logo=linux&logoColor=white"/></a>&nbsp;<a href="#quickshell-setup"><img src="https://img.shields.io/badge/QUICKSHELL-black?style=for-the-badge&color=bb9af7&labelColor=1a1b26&logo=qt&logoColor=white"/></a>&nbsp;<a href="https://github.com/Darkkal44/qylock/stargazers"><img src="https://img.shields.io/github/stars/Darkkal44/qylock?style=for-the-badge&color=9ece6a&labelColor=1a1b26&logo=github&logoColor=white"/></a>&nbsp;<a href="https://github.com/Darkkal44/qylock"><img src="https://img.shields.io/github/repo-size/Darkkal44/qylock?style=for-the-badge&color=e0af68&labelColor=1a1b26&logo=git&logoColor=white"/></a>
+  <a href="#sddm-setup"><img src="https://img.shields.io/badge/SDDM-black?style=for-the-badge&color=7aa2f7&labelColor=1a1b26&logo=linux&logoColor=white"/></a>&nbsp;<a href="#quickshell-setup"><img src="https://img.shields.io/badge/QUICKSHELL-black?style=for-the-badge&color=bb9af7&labelColor=1a1b26&logo=qt&logoColor=white"/></a>&nbsp;<a href="#greetd-setup"><img src="https://img.shields.io/badge/GREETD-black?style=for-the-badge&color=9ece6a&labelColor=1a1b26&logo=linux&logoColor=white"/></a>&nbsp;<a href="https://github.com/Darkkal44/qylock/stargazers"><img src="https://img.shields.io/github/stars/Darkkal44/qylock?style=for-the-badge&color=9ece6a&labelColor=1a1b26&logo=github&logoColor=white"/></a>&nbsp;<a href="https://github.com/Darkkal44/qylock"><img src="https://img.shields.io/github/repo-size/Darkkal44/qylock?style=for-the-badge&color=e0af68&labelColor=1a1b26&logo=git&logoColor=white"/></a>
 </p>
 
 <div align="center">
 <pre>
-<a href="#sddm-setup">ꜱᴅᴅᴍ</a>  •  <a href="#quickshell-setup">ǫᴜɪᴄᴋsʜᴇʟʟ</a>  •  <a href="#nixos-setup">ɴɪxᴏs</a>  •  <a href="#faq">ꜰᴀǫ</a>  •  <a href="#gallery">ɢᴀʟʟᴇʀʏ</a>  •  <a href="#acknowledgements">ᴀᴄᴋɴᴏᴡʟᴇᴅɢᴇᴍᴇɴᴛꜱ</a>  •  <a href="#credits">ᴄʀᴇᴅɪᴛꜱ</a>
+<a href="#sddm-setup">ꜱᴅᴅᴍ</a>  •  <a href="#quickshell-setup">ǫᴜɪᴄᴋsʜᴇʟʟ</a>  •  <a href="#greetd-setup">ɢʀᴇᴇᴛᴅ</a>  •  <a href="#nixos-setup">ɴɪxᴏs</a>  •  <a href="#faq">ꜰᴀǫ</a>  •  <a href="#gallery">ɢᴀʟʟᴇʀʏ</a>  •  <a href="#acknowledgements">ᴀᴄᴋɴᴏᴡʟᴇᴅɢᴇᴍᴇɴᴛꜱ</a>  •  <a href="#credits">ᴄʀᴇᴅɪᴛꜱ</a>
 </pre>
 </div>
 
@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/-HELLO%20THERE!!-e0af68?style=for-the-badge&labelColor=1a1b26&logo=coffeescript&logoColor=white" height="60" />
 </p>
 
-<p>Welcome to <b>Qylock</b>! Pretty much a bunch of lockscreen themes I've put together for SDDM and Quickshell. Enjoyyyyyyy!!!! </p>
+<p>Welcome to <b>Qylock</b>! Pretty much a bunch of lockscreen themes I've put together for SDDM, Quickshell, and greetd. Enjoyyyyyyy!!!! </p>
 
 <p><i>Hope ya find something that fits your setup~</i></p>
 <br>
@@ -120,6 +120,64 @@ Point your Window Manager keybind (e.g., in Hyprland, Qtile, Sway, or i3) direct
 ```sh
 ~/.local/share/quickshell-lockscreen/lock.sh
 ```
+
+<br>
+
+<p align="center">━━━━━━━ ❖ ━━━━━━━</p>
+
+<a id="greetd-setup"></a>
+<br>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/-GREETD%20SETUP-9ece6a?style=for-the-badge&labelColor=1a1b26&logo=linux&logoColor=white" height="60" />
+</p>
+
+<br>
+
+Themes can also run as a **greetd** login greeter via Quickshell (`Quickshell.Services.Greetd`), using the wrapper and shim under `quickshell-greeter/`.
+
+#### 📦 DEPENDENCIES
+
+| | Packages |
+|--:|:---|
+| **Core** | `greetd` `quickshell` `qt6-declarative` `qt6-5compat` `qt6-svg` |
+| **Compositor** | `cage` *(recommended)*, `hyprland` *(0.57+ Lua config included)*, `sway`, or `labwc` |
+| **Video** | `qt6-multimedia` `qt6-multimedia-ffmpeg` |
+| **GStreamer** | `gst-plugins-base` `gst-plugins-good` `gst-plugins-bad` `gst-plugins-ugly` |
+| **Optional** | `fzf` |
+
+<br>
+
+#### 🚀 INSTALLATION
+
+Preview safely in a window or inspect the planned commands before modifying system files:
+
+```sh
+chmod +x greetd.sh
+
+# Preview a theme locally (no sudo, no system changes; press Esc to exit)
+./greetd.sh --preview nier-automata
+
+# Walk through setup and print commands without applying them
+./greetd.sh --dry-run
+
+# Print manual installation steps
+./greetd.sh --print-steps
+
+# Run the interactive installer (installs to /usr/share/qylock-greeter & updates /etc/greetd/config.toml)
+./greetd.sh
+```
+
+> [!NOTE]
+> The installer copies files to `/usr/share/qylock-greeter/` with world-readable permissions because the `greeter` user cannot read inside a `0700` home directory. You can choose to install either a single theme (recommended) or all themes (~588 MB).
+
+#### 🔧 NOTES
+
+- **Switching themes later:** Write the theme name to `/etc/qylock-greeter/theme` (e.g. `echo minecraft | sudo tee /etc/qylock-greeter/theme`).
+- **Default session / user (optional):** Set `/etc/qylock-greeter/default-session` (e.g. `hyprland.desktop`) or `/etc/qylock-greeter/default-user`.
+- **Compositor config:** `greetd.sh` supports `cage -s -- /usr/local/bin/qylock-greeter` (recommended), `Hyprland -c /usr/share/qylock-greeter/hyprland-greeter.lua` (Hyprland 0.57+ Lua config; `Ctrl+Alt+BackSpace` exits while testing), `sway`, and `labwc`.
+- **Display manager conflicts:** Disable any other active display manager (e.g., `sddm`) before enabling `greetd.service`. Keep `Ctrl+Alt+F2` in mind if you need a TTY to restore the backed-up `/etc/greetd/config.toml.bak.*`.
+- **Power buttons & PAM:** Reboot/power off/suspend may require a polkit rule allowing the `greeter` user. Authentication currently supports standard single-password PAM prompts (multi-step 2FA prompts are not yet handled).
 
 <br>
 
@@ -268,7 +326,7 @@ If you encounter library errors at the login screen:
 
 #### ❄️ Quickshell not working on KDE Plasma?
 > [!NOTE]
-> This is a known limitation of KWin. You can still use the SDDM portion of the themes for your login screen, but the Quickshell lockscreen itself is a no-go on Plasma because it lacks support for the `ext-session-lock-v1` protocol.
+> This is a known limitation of KWin. You can still use the SDDM portion of the themes — or the [greetd greeter](#greetd-setup) — for your login screen (and log straight into Plasma), but the Quickshell lockscreen itself is a no-go on Plasma because it lacks support for the `ext-session-lock-v1` protocol.
 
 <br>
 
